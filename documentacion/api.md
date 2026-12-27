@@ -1,0 +1,120 @@
+# API de gestión de créditos
+
+## Ejecución local
+
+Con PostgreSQL iniciado y la migración aplicada, ejecutar desde la raíz del repositorio:
+
+```bash
+uv run flask --app 'aplicacion:crear_aplicacion()' run --host 127.0.0.1 --port 8000
+```
+
+Este servidor es para desarrollo. Para ejecutar la misma aplicación mediante Gunicorn:
+
+```bash
+uv run gunicorn --bind 127.0.0.1:8000 --workers 2 wsgi:aplicacion
+```
+
+Usar uno de los dos comandos, no ambos en el mismo puerto. Detener con `Ctrl+C`.
+La configuración de conexión se toma de `.env`; también se admite `DATABASE_URL`.
+Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic.
+
+## Rutas implementadas
+
+| Método | Ruta | Propósito |
+| --- | --- | --- |
+| GET | `/api/v1/salud` | Comprobar que el proceso responde; no consulta PostgreSQL. |
+| GET | `/api/v1/disponibilidad` | Comprobar la conexión ejecutando `SELECT 1` con SQLAlchemy. |
+
+### Salud
+
+```bash
+curl -i http://127.0.0.1:8000/api/v1/salud
+```
+
+Respuesta `200`:
+
+```json
+{"estado": "activo"}
+```
+
+### Disponibilidad
+
+```bash
+curl -i http://127.0.0.1:8000/api/v1/disponibilidad
+```
+
+Respuesta `200`:
+
+```json
+{"estado": "disponible", "base_datos": "conectada"}
+```
+
+Si PostgreSQL no está disponible, responde `503`. Este diagnóstico verifica conectividad;
+no certifica que las migraciones estén al día ni que los datos del negocio sean correctos.
+La conexión y cada consulta tienen un tiempo de espera configurado de tres segundos;
+la duración total de una solicitud puede incluir más de una operación.
+
+## Errores
+
+Los errores HTTP, los de negocio y los inesperados comparten el siguiente formato.
+Los mensajes están en inglés, conforme al enunciado; las claves propias están en español.
+
+```json
+{
+  "error": {
+    "codigo": "BASE_DATOS_NO_DISPONIBLE",
+    "mensaje": "Database unavailable.",
+    "id_solicitud": "b4f7837e-3cf6-4ebc-8c15-652e1a53f38c"
+  }
+}
+```
+
+| Estado HTTP | Código | Mensaje |
+| --- | --- | --- |
+| 404 | `NOT_FOUND` | `Not Found` |
+| 405 | `METHOD_NOT_ALLOWED` | `Method Not Allowed` |
+| 500 | `ERROR_INTERNO` | `Internal server error.` |
+| 503 | `BASE_DATOS_NO_DISPONIBLE` | `Database unavailable.` |
+
+El manejador central revierte operaciones pendientes de la sesión cuando ocurre un error.
+Un `commit` realizado antes del error ya es permanente; las futuras operaciones de negocio
+se diseñarán para confirmar una sola transacción al finalizar correctamente.
+
+Las respuestas llevan la cabecera `X-Request-ID`, generada por el servidor para cada
+solicitud. El mismo identificador aparece en el cuerpo de error y en los registros.
+Los identificadores recibidos del cliente no se reutilizan.
+
+## Registros
+
+La aplicación escribe un objeto JSON por línea en la salida estándar, con fecha UTC,
+nivel, evento y campos de la solicitud. Se registra el patrón de la ruta, método,
+estado HTTP y duración. Los fallos incluyen el tipo de excepción, sin su mensaje interno.
+No se incluyen cuerpos, parámetros de consulta, cabeceras de autorización ni valores
+SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
+
+## Rutas del examen pendientes
+
+Las siguientes rutas conservan exactamente los nombres del enunciado. Se implementarán
+en los próximos pasos; todavía no están disponibles:
+
+- `POST /api/v1/loans/simulate`
+- `POST /api/v1/loans`
+- `POST /api/v1/loans/{loan_id}/payments`
+- `GET /api/v1/loans/{loan_id}/statement`
+
+## Organización
+
+- `aplicacion/__init__.py`: función `crear_aplicacion`, configuración y registro de módulos.
+- `aplicacion/extensiones.py`: instancia compartida de SQLAlchemy, inicializada por aplicación.
+- `aplicacion/rutas/diagnostico.py`: Blueprint con las rutas de diagnóstico.
+- `aplicacion/errores.py`: formato y manejo central de errores.
+- `aplicacion/registros.py`: registros JSON y seguimiento de solicitudes.
+- `wsgi.py`: entrada para Gunicorn.
+
+La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
+Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. En este paso
+se utiliza una consulta SQL simple; los modelos ORM y servicios financieros vendrán después.
+
+Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
+el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)
+y la [configuración de Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/stable/config/).

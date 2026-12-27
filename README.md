@@ -49,6 +49,26 @@ Para detener la base conservando sus datos:
 docker compose stop base_datos
 ```
 
+## API local
+
+Con la base iniciada y migrada:
+
+```bash
+uv run flask --app 'aplicacion:crear_aplicacion()' run --host 127.0.0.1 --port 8000
+```
+
+En otra terminal:
+
+```bash
+curl -i http://127.0.0.1:8000/api/v1/salud
+curl -i http://127.0.0.1:8000/api/v1/disponibilidad
+```
+
+La primera ruta comprueba que Flask responde; la segunda verifica su conexión a PostgreSQL.
+La aplicación usa Application Factory, un Blueprint, errores centralizados y registros JSON.
+Las rutas financieras se implementarán a continuación.
+Ver [documentación de la API](documentacion/api.md) para las respuestas, errores y ejecución con Gunicorn.
+
 ## Verificación
 
 ```bash
@@ -57,7 +77,13 @@ uv run ruff format --check .
 uv run pytest -q
 ```
 
-Las pruebas de esta etapa son de integración contra PostgreSQL real. Crean bases temporales
+Las pruebas unitarias de la aplicación no necesitan PostgreSQL:
+
+```bash
+uv run pytest pruebas/unitarias -q
+```
+
+Las pruebas de integración usan PostgreSQL real. Crean bases temporales
 con prefijo `creditos_pruebas_` y las eliminan al terminar; no truncan la base `creditos`.
 También verifican que la migración pueda revertirse y reaplicarse en una base temporal.
 Las cuentas y tasas usadas por esas pruebas son datos sintéticos, no un catálogo PUC
@@ -87,8 +113,9 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial y pruebas de integridad y concurrencia. La API, sus pruebas funcionales y los cálculos financieros se desarrollarán en las etapas siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. Los modelos ORM, las rutas financieras y sus cálculos se desarrollarán en las etapas siguientes.
 
+- [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).
 - [Script SQL inicial](base_datos/001_esquema.sql).
 - [Decisiones del modelo](documentacion/modelo_datos.md).

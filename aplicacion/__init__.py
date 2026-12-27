@@ -1,0 +1,33 @@
+from collections.abc import Mapping
+from typing import Any
+
+from flask import Flask
+
+from aplicacion.errores import registrar_errores
+from aplicacion.extensiones import base_datos
+from aplicacion.registros import configurar_registros
+from aplicacion.rutas.diagnostico import diagnostico
+from utilidades.configuracion_bd import obtener_url
+
+
+def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
+    aplicacion = Flask(__name__)
+    aplicacion.config.from_mapping(
+        SQLALCHEMY_TRACK_MODIFICATIONS=False,
+        SQLALCHEMY_ENGINE_OPTIONS={
+            "pool_pre_ping": True,
+            "hide_parameters": True,
+            "connect_args": {"connect_timeout": 3, "options": "-c statement_timeout=3000"},
+        },
+        MAX_CONTENT_LENGTH=1024 * 1024,
+    )
+    if configuracion is not None:
+        aplicacion.config.update(configuracion)
+    if not aplicacion.config.get("SQLALCHEMY_DATABASE_URI"):
+        aplicacion.config["SQLALCHEMY_DATABASE_URI"] = obtener_url()
+
+    base_datos.init_app(aplicacion)
+    configurar_registros(aplicacion)
+    registrar_errores(aplicacion)
+    aplicacion.register_blueprint(diagnostico, url_prefix="/api/v1")
+    return aplicacion

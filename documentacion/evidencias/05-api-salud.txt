@@ -1,0 +1,9 @@
+HTTP/1.1 200 OK
+Server: gunicorn
+Date: Sun, 27 Dec 2026 23:15:50 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 20
+X-Request-ID: aa8d4ba8-ad3e-408b-a657-0f2dac2b7945
+
+{"estado":"activo"}

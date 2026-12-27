@@ -1,0 +1,9 @@
+HTTP/1.1 404 NOT FOUND
+Server: gunicorn
+Date: Sun, 27 Dec 2026 23:15:50 GMT
+Connection: close
+Content-Type: application/json
+Content-Length: 114
+X-Request-ID: 1eb57fda-554d-4d81-9662-52fb51a9858b
+
+{"error": {"codigo": "NOT_FOUND", "id_solicitud": "1eb57fda-554d-4d81-9662-52fb51a9858b", "mensaje": "Not Found"}}
