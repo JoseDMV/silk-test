@@ -24,6 +24,54 @@ uv run ruff --version
 
 PostgreSQL se ejecutará con la imagen oficial de la versión 17. No se requiere un servidor PostgreSQL instalado en la Mac.
 
+## Base de datos local
+
+1. Copiar `.env.example` a `.env` y reemplazar la contraseña de ejemplo por una clave local.
+   Si `.env` ya existe, conservarlo; no contiene material para publicar en Git.
+2. Preparar las dependencias, levantar PostgreSQL y aplicar las migraciones:
+
+```bash
+uv sync --locked
+docker compose up --detach --wait base_datos
+uv run alembic upgrade head
+uv run python -m utilidades.verificar_base_datos
+```
+
+La base se expone únicamente en `127.0.0.1:55432`. Sus datos se conservan en un volumen de Docker.
+
+`base_datos/001_esquema.sql` es el script de creación entregable. La migración
+`0001_modelo_creditos` ejecuta ese mismo archivo; no se deben aplicar ambos manualmente
+sobre la misma base. Alembic registra qué versiones están instaladas.
+
+Para detener la base conservando sus datos:
+
+```bash
+docker compose stop base_datos
+```
+
+## Verificación
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run pytest -q
+```
+
+Las pruebas de esta etapa son de integración contra PostgreSQL real. Crean bases temporales
+con prefijo `creditos_pruebas_` y las eliminan al terminar; no truncan la base `creditos`.
+También verifican que la migración pueda revertirse y reaplicarse en una base temporal.
+Las cuentas y tasas usadas por esas pruebas son datos sintéticos, no un catálogo PUC
+ni certificaciones vigentes para la aplicación.
+
+Para regenerar el diccionario desde la base instalada:
+
+```bash
+uv run python -m utilidades.generar_diccionario
+```
+
+La base local utiliza el usuario de desarrollo de la imagen PostgreSQL. Una instalación de
+producción requiere separar los permisos de migración y los de operación de la API.
+
 ## Recorrido
 
 1. Modelo de datos PostgreSQL, restricciones, índices y diagrama ER en draw.io.
@@ -39,4 +87,11 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Preparación del entorno. El modelo de datos, la API y las pruebas funcionales se desarrollarán en las etapas siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial y pruebas de integridad y concurrencia. La API, sus pruebas funcionales y los cálculos financieros se desarrollarán en las etapas siguientes.
+
+- [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).
+- [Script SQL inicial](base_datos/001_esquema.sql).
+- [Decisiones del modelo](documentacion/modelo_datos.md).
+- [Diagrama ER editable en draw.io](documentacion/diagramas/modelo_creditos.drawio).
+- [Cartera y pagos](documentacion/diagramas/cartera_pagos.png).
+- [Contabilidad y auditoría](documentacion/diagramas/contabilidad_auditoria.png).

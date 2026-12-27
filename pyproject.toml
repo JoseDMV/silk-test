@@ -26,6 +26,10 @@ package = false
 [tool.pytest.ini_options]
 testpaths = ["pruebas"]
 addopts = "-ra"
+pythonpath = ["."]
+python_files = ["prueba_*.py"]
+python_functions = ["prueba_*"]
+markers = ["integracion: comprobaciones contra PostgreSQL real"]
 
 [tool.ruff]
 line-length = 100

@@ -1,0 +1,217 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" type="device">
+  <diagram id="cartera-pagos" name="Cartera y pagos">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="2100" pageHeight="1480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="01 · Cartera y pagos" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=32;fontColor=#0f172a;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1800" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="PK: clave primaria · FK: clave foránea · importe: NUMERIC(18,2) · tasa: NUMERIC(18,12) · 1:N: uno a muchos" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=18;fontColor=#334155;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1950" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="clientes" value="clientes" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#1d4ed8;swimlaneFillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="370" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="clientes-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;tipo_documento / numero_documento&lt;br&gt;nombre / apellidos&lt;br&gt;correo / telefono / ciudad&lt;br&gt;scoring / categoria_riesgo&lt;br&gt;ingresos_mensuales : importe&lt;br&gt;gastos_mensuales : importe&lt;br&gt;otras_cuotas_mensuales : importe&lt;br&gt;creado_en : TIMESTAMPTZ&lt;br&gt;UNIQUE (tipo, numero_documento)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="clientes">
+          <mxGeometry x="0" y="40" width="370" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="tasas" value="tasas_usura" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#0f766e;swimlaneFillColor=#f0fdfa;strokeColor=#0f766e;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="680" width="370" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="tasas-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;modalidad_credito&lt;br&gt;vigente_desde / vigente_hasta&lt;br&gt;tasa_efectiva_anual : tasa&lt;br&gt;fuente / referencia_certificacion&lt;br&gt;Periodos sin superposición&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="tasas">
+          <mxGeometry x="0" y="40" width="370" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="creditos" value="creditos" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#1d4ed8;swimlaneFillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="180" width="440" height="500" as="geometry" />
+        </mxCell>
+        <mxCell id="creditos-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK cliente_id / tasa_usura_id&lt;br&gt;monto_solicitado : importe&lt;br&gt;monto_aprobado : importe&lt;br&gt;tasa_original / tipo_tasa (EA, NMV)&lt;br&gt;tasa_efectiva_anual : tasa&lt;br&gt;plazo_meses / modalidad_pago&lt;br&gt;estado / fecha_desembolso&lt;br&gt;saldo_capital : importe&lt;br&gt;scoring_evaluado / riesgo_evaluado&lt;br&gt;ingresos_evaluados : importe&lt;br&gt;gastos_evaluados : importe&lt;br&gt;otras_cuotas_evaluadas : importe&lt;br&gt;limite_endeudamiento : tasa&lt;br&gt;creado_en : TIMESTAMPTZ&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="creditos">
+          <mxGeometry x="0" y="40" width="440" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="cuotas" value="cuotas" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#1d4ed8;swimlaneFillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="180" width="420" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="cuotas-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id&lt;br&gt;numero / fecha_vencimiento&lt;br&gt;abono_capital : importe&lt;br&gt;interes_corriente : importe&lt;br&gt;seguro_vida : importe&lt;br&gt;otros_conceptos : importe&lt;br&gt;valor_total : importe&lt;br&gt;saldo_capital_proyectado : importe&lt;br&gt;UNIQUE (credito_id, numero)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="cuotas">
+          <mxGeometry x="0" y="40" width="420" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="pagos" value="pagos" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#1d4ed8;swimlaneFillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="540" y="970" width="440" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pagos-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id / asiento_id&lt;br&gt;fecha_pago / monto : importe&lt;br&gt;medio_pago / referencia_pago&lt;br&gt;huella_solicitud / registrado_en&lt;br&gt;UNIQUE (medio, referencia)&lt;br&gt;Mismo callback: mismo resultado&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="pagos">
+          <mxGeometry x="0" y="40" width="440" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="cargos" value="cargos" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#1d4ed8;swimlaneFillColor=#eff6ff;strokeColor=#1d4ed8;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1110" y="760" width="420" height="370" as="geometry" />
+        </mxCell>
+        <mxCell id="cargos-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id / asiento_id&lt;br&gt;FK cuota_id : opcional&lt;br&gt;concepto / referencia_origen&lt;br&gt;fecha_causacion / fecha_exigibilidad&lt;br&gt;importe : NUMERIC(18,2)&lt;br&gt;Capital, seguro, costas e intereses&lt;br&gt;UNIQUE (credito_id, origen)&lt;br&gt;Saldo: importe menos aplicaciones&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="cargos">
+          <mxGeometry x="0" y="40" width="420" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="aplicaciones" value="aplicaciones_pago" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#6d28d9;swimlaneFillColor=#f5f3ff;strokeColor=#6d28d9;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1680" y="960" width="370" height="290" as="geometry" />
+        </mxCell>
+        <mxCell id="aplicaciones-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK (pago_id, cargo_id)&lt;br&gt;FK pago_id / credito_id&lt;br&gt;FK cargo_id / credito_id&lt;br&gt;importe_aplicado : importe&lt;br&gt;Pago y cargo del mismo crédito&lt;br&gt;Sin exceder pago ni cargo&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="aplicaciones">
+          <mxGeometry x="0" y="40" width="370" height="250" as="geometry" />
+        </mxCell>
+        <mxCell id="cliente-credito" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.3;entryX=0;entryY=0.2;" edge="1" parent="1" source="clientes" target="creditos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="tasa-credito" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.84;" edge="1" parent="1" source="tasas" target="creditos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="810" />
+              <mxPoint x="470" y="600" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="credito-cuota" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.2;entryX=0;entryY=0.27;" edge="1" parent="1" source="creditos" target="cuotas">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="credito-pago" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.35;exitY=1;entryX=0.35;entryY=0;" edge="1" parent="1" source="creditos" target="pagos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="credito-cargo" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.76;entryX=0;entryY=0.25;" edge="1" parent="1" source="creditos" target="cargos">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1045" y="560" />
+              <mxPoint x="1045" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="cuota-cargo" value="0..1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="cuotas" target="cargos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cargo-aplicacion" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.35;" edge="1" parent="1" source="cargos" target="aplicaciones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pago-aplicacion" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=1;" edge="1" parent="1" source="pagos" target="aplicaciones">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="1360" />
+              <mxPoint x="1865" y="1360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nota-cartera" value="La cuota es el plan original; el cargo es deuda reconocida; la aplicación explica qué cubrió el pago. Los saldos se concilian con esos movimientos." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=19;fontColor=#1d4ed8;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1400" width="1970" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="contabilidad-auditoria" name="Contabilidad y auditoría">
+    <mxGraphModel dx="1500" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="0" page="1" pageScale="1" pageWidth="1800" pageHeight="1450" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="titulo" value="02 · Contabilidad y auditoría" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=32;fontColor=#0f172a;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="20" width="1650" height="65" as="geometry" />
+        </mxCell>
+        <mxCell id="leyenda" value="Las tablas grises son referencias a la página anterior. Cada evento financiero se registra dentro de una transacción." style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=18;fontColor=#334155;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="90" width="1680" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="creditos-ref" value="creditos (referencia)" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#64748b;swimlaneFillColor=#f8fafc;strokeColor=#64748b;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="400" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="creditos-ref-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="creditos-ref">
+          <mxGeometry x="0" y="40" width="400" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="asientos" value="asientos_contables" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#047857;swimlaneFillColor=#ecfdf5;strokeColor=#047857;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="180" width="440" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="asientos-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id&lt;br&gt;tipo_evento / referencia_origen&lt;br&gt;fecha_contable / descripcion&lt;br&gt;FK asiento_revertido_id : opcional&lt;br&gt;creado_en : TIMESTAMPTZ&lt;br&gt;Origen único por crédito y evento&lt;br&gt;SUM(debitos) = SUM(creditos)&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="asientos">
+          <mxGeometry x="0" y="40" width="440" height="340" as="geometry" />
+        </mxCell>
+        <mxCell id="cuentas" value="cuentas_contables" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#047857;swimlaneFillColor=#ecfdf5;strokeColor=#047857;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="180" width="430" height="270" as="geometry" />
+        </mxCell>
+        <mxCell id="cuentas-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK codigo : VARCHAR&lt;br&gt;nombre / naturaleza&lt;br&gt;tipo_cuenta / permite_movimiento&lt;br&gt;Código conservado como texto&lt;br&gt;Catálogo contable verificable&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="cuentas">
+          <mxGeometry x="0" y="40" width="430" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="movimientos" value="movimientos_contables" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#047857;swimlaneFillColor=#ecfdf5;strokeColor=#047857;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="640" y="850" width="440" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="movimientos-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK asiento_id / codigo_cuenta&lt;br&gt;debito : importe&lt;br&gt;credito : importe&lt;br&gt;descripcion&lt;br&gt;Solo débito o crédito por línea&lt;br&gt;Mínimo dos líneas por asiento&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="movimientos">
+          <mxGeometry x="0" y="40" width="440" height="280" as="geometry" />
+        </mxCell>
+        <mxCell id="provisiones" value="provisiones_cartera" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#b45309;swimlaneFillColor=#fffbeb;strokeColor=#b45309;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="520" width="450" height="360" as="geometry" />
+        </mxCell>
+        <mxCell id="provisiones-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id / asiento_id : opcional&lt;br&gt;fecha_evaluacion / categoria_riesgo&lt;br&gt;base_expuesta : importe&lt;br&gt;metodo / version_metodo / fuente&lt;br&gt;parametros_calculo : JSONB&lt;br&gt;monto_provision : importe&lt;br&gt;Evaluaciones históricas&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="provisiones">
+          <mxGeometry x="0" y="40" width="450" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="auditoria" value="eventos_auditoria" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#6d28d9;swimlaneFillColor=#f5f3ff;strokeColor=#6d28d9;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="40" y="1080" width="450" height="300" as="geometry" />
+        </mxCell>
+        <mxCell id="auditoria-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id : UUID&lt;br&gt;FK credito_id : opcional&lt;br&gt;entidad / identificador_entidad&lt;br&gt;accion / actor / motivo&lt;br&gt;valores_anteriores : JSONB&lt;br&gt;valores_nuevos : JSONB&lt;br&gt;registrado_en : TIMESTAMPTZ&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="auditoria">
+          <mxGeometry x="0" y="40" width="450" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="pagos-ref" value="pagos (referencia)" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#64748b;swimlaneFillColor=#f8fafc;strokeColor=#64748b;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="650" width="430" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="pagos-ref-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id / FK asiento_id&lt;br&gt;FK credito_id&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="pagos-ref">
+          <mxGeometry x="0" y="40" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="cargos-ref" value="cargos (referencia)" style="swimlane;html=1;startSize=40;horizontal=1;rounded=1;arcSize=10;collapsible=0;fillColor=#64748b;swimlaneFillColor=#f8fafc;strokeColor=#64748b;fontColor=#ffffff;fontSize=19;fontStyle=1;align=left;spacingLeft=14;shadow=0;" vertex="1" parent="1">
+          <mxGeometry x="1280" y="990" width="430" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cargos-ref-campos" value="&lt;div style=&quot;font-family:Helvetica;font-size:16px;line-height:1.65;&quot;&gt;PK id / FK asiento_id&lt;br&gt;FK credito_id&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;overflow=hidden;spacingLeft=14;spacingTop=10;spacingRight=10;fontColor=#0f172a;fontSize=16;" vertex="1" parent="cargos-ref">
+          <mxGeometry x="0" y="40" width="430" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="credito-asiento" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.5;entryX=0;entryY=0.16;" edge="1" parent="1" source="creditos-ref" target="asientos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="credito-provision" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="creditos-ref" target="provisiones">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="credito-auditoria" value="0..1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;startArrow=ERzeroToOne;exitX=0;exitY=0.5;entryX=0;entryY=0.4;" edge="1" parent="1" source="creditos-ref" target="auditoria">
+          <mxGeometry relative="1" as="geometry" x="-0.7">
+            <Array as="points">
+              <mxPoint x="15" y="240" />
+              <mxPoint x="15" y="1200" />
+            </Array>
+            <mxPoint x="65" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="asiento-movimiento" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="asientos" target="movimientos">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="cuenta-movimiento" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=0;exitY=0.5;entryX=0.82;entryY=0;" edge="1" parent="1" source="cuentas" target="movimientos">
+          <mxGeometry relative="1" as="geometry" x="-0.65">
+            <Array as="points">
+              <mxPoint x="1170" y="315" />
+              <mxPoint x="1170" y="770" />
+              <mxPoint x="1000" y="770" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="asiento-pago" value="1 : 0..1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.7;entryX=0;entryY=0.4;endArrow=ERzeroToOne;" edge="1" parent="1" source="asientos" target="pagos-ref">
+          <mxGeometry relative="1" as="geometry" x="0.75">
+            <Array as="points">
+              <mxPoint x="1150" y="450" />
+              <mxPoint x="1150" y="710" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="asiento-cargo" value="1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERone;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;fontColor=#334155;labelBackgroundColor=#ffffff;exitX=1;exitY=0.9;entryX=0;entryY=0.47;" edge="1" parent="1" source="asientos" target="cargos-ref">
+          <mxGeometry relative="1" as="geometry" x="0.45">
+            <Array as="points">
+              <mxPoint x="1120" y="520" />
+              <mxPoint x="1120" y="1060" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="nota-contabilidad" value="&lt;div&gt;El SQL comprobará el cuadre contable al confirmar la transacción.&lt;br&gt;Los asientos de reversión conservarán la relación con el original.&lt;/div&gt;" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;overflow=hidden;fontSize=19;fontColor=#047857;spacingLeft=0;" vertex="1" parent="1">
+          <mxGeometry x="560" y="1310" width="1160" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="asiento-provision" value="0..1 : N" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#475569;strokeWidth=2;startArrow=ERzeroToOne;startFill=0;endArrow=ERmany;endFill=0;fontSize=15;labelBackgroundColor=#ffffff;exitX=0;exitY=0.65;entryX=1;entryY=0.4;" edge="1" parent="1" source="asientos" target="provisiones">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="560" y="427" />
+              <mxPoint x="560" y="664" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

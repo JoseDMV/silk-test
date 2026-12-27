@@ -1,0 +1,16 @@
+Migración aplicada: 0001_modelo_creditos
+Tablas del negocio: 12
+  aplicaciones_pago: 4 columnas
+  asientos_contables: 9 columnas
+  cargos: 10 columnas
+  clientes: 15 columnas
+  creditos: 23 columnas
+  cuentas_contables: 5 columnas
+  cuotas: 10 columnas
+  eventos_auditoria: 10 columnas
+  movimientos_contables: 6 columnas
+  pagos: 9 columnas
+  provisiones_cartera: 12 columnas
+  tasas_usura: 8 columnas
+Importes: NUMERIC(18,2); tasas: NUMERIC(18,12).
+Esquema local disponible; las reglas de la API se implementarán después.
