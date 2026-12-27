@@ -1,0 +1,4 @@
+Conexión desde psycopg a PostgreSQL 17.12: correcta.
+Consulta de comprobación: SELECT version(), 1.
+Contenedor temporal eliminado después de la comprobación.
+No se conservaron datos ni contraseñas.
