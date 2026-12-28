@@ -24,6 +24,7 @@ Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic
 | --- | --- | --- |
 | GET | `/api/v1/salud` | Comprobar que el proceso responde; no consulta PostgreSQL. |
 | GET | `/api/v1/disponibilidad` | Comprobar la conexión ejecutando `SELECT 1` con SQLAlchemy. |
+| POST | `/api/v1/loans/simulate` | Obtener el plan completo de amortización y sus totales. |
 
 ### Salud
 
@@ -53,6 +54,43 @@ Si PostgreSQL no está disponible, responde `503`. Este diagnóstico verifica co
 no certifica que las migraciones estén al día ni que los datos del negocio sean correctos.
 La conexión y cada consulta tienen un tiempo de espera configurado de tres segundos;
 la duración total de una solicitud puede incluir más de una operación.
+
+## Simular un crédito
+
+```bash
+curl --silent --show-error \
+  --json @ejemplos/simulacion_cuota_fija.json \
+  http://127.0.0.1:8000/api/v1/loans/simulate | python3 -m json.tool
+```
+
+Entrada del ejemplo:
+
+```json
+{
+  "monto": "20000000.00",
+  "tasa": "0.24",
+  "tipo_tasa": "NMV",
+  "plazo_meses": 12,
+  "modalidad_pago": "cuota_fija",
+  "fecha_desembolso": "2026-03-01"
+}
+```
+
+Devuelve `200` con tres secciones: `resumen` (condiciones y tasas convertidas),
+`cuotas` (número, vencimiento, capital, intereses, seguro, otros conceptos, total y saldo)
+y `totales` (capital, intereses, seguros, otros conceptos y total a pagar).
+Los importes se devuelven como cadenas con dos decimales y las tasas con doce.
+`cuota_regular` es la cuota fija antes del ajuste final; vale `null` en abono constante.
+
+Para probar abono constante, cambiar el archivo por
+`@ejemplos/simulacion_capital_constante.json`.
+Consultar [el recorrido del código, las fórmulas y las reglas del simulador](simulador.md).
+
+Un cuerpo malformado devuelve `400`; un tipo de contenido distinto de JSON, `415`.
+Los campos faltantes, desconocidos o inválidos devuelven `422` con código `DATOS_INVALIDOS`.
+Una combinación que no permite construir el plan con la precisión soportada devuelve `422`
+con código `SIMULACION_INVALIDA`. Los mensajes concretos están en inglés.
+La ruta no consulta ni modifica la base de datos y no realiza una aprobación de crédito.
 
 ## Errores
 
@@ -97,7 +135,6 @@ SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
 Las siguientes rutas conservan exactamente los nombres del enunciado. Se implementarán
 en los próximos pasos; todavía no están disponibles:
 
-- `POST /api/v1/loans/simulate`
 - `POST /api/v1/loans`
 - `POST /api/v1/loans/{loan_id}/payments`
 - `GET /api/v1/loans/{loan_id}/statement`
@@ -107,13 +144,17 @@ en los próximos pasos; todavía no están disponibles:
 - `aplicacion/__init__.py`: función `crear_aplicacion`, configuración y registro de módulos.
 - `aplicacion/extensiones.py`: instancia compartida de SQLAlchemy, inicializada por aplicación.
 - `aplicacion/rutas/diagnostico.py`: Blueprint con las rutas de diagnóstico.
+- `aplicacion/rutas/creditos.py`: Blueprint de créditos con el simulador.
+- `aplicacion/validaciones/simulacion.py`: validación y conversión de entradas.
+- `aplicacion/servicios/simulacion.py`: cálculos financieros y plan de amortización.
+- `aplicacion/json_decimal.py`: lectura de decimales JSON sin pasar por `float`.
 - `aplicacion/errores.py`: formato y manejo central de errores.
 - `aplicacion/registros.py`: registros JSON y seguimiento de solicitudes.
 - `wsgi.py`: entrada para Gunicorn.
 
 La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
-Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. En este paso
-se utiliza una consulta SQL simple; los modelos ORM y servicios financieros vendrán después.
+Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia; los modelos ORM y las operaciones
+transaccionales de creación y pago de créditos vendrán después.
 
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)

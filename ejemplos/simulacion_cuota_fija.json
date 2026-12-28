@@ -1,0 +1,8 @@
+{
+  "monto": "20000000.00",
+  "tasa": "0.24",
+  "tipo_tasa": "NMV",
+  "plazo_meses": 12,
+  "modalidad_pago": "cuota_fija",
+  "fecha_desembolso": "2026-03-01"
+}

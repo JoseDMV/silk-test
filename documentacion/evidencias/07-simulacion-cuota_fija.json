@@ -1,0 +1,142 @@
+{
+  "resumen": {
+    "monto": "20000000.00",
+    "tasa_original": "0.240000000000",
+    "tipo_tasa": "NMV",
+    "tasa_mensual": "0.020000000000",
+    "tasa_efectiva_anual": "0.268241794563",
+    "plazo_meses": 12,
+    "modalidad_pago": "cuota_fija",
+    "fecha_desembolso": "2026-03-01",
+    "cuota_regular": "1891191.93"
+  },
+  "cuotas": [
+    {
+      "numero_cuota": 1,
+      "fecha_vencimiento": "2026-04-01",
+      "abono_capital": "1491191.93",
+      "interes_corriente": "400000.00",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "18508808.07"
+    },
+    {
+      "numero_cuota": 2,
+      "fecha_vencimiento": "2026-05-01",
+      "abono_capital": "1521015.77",
+      "interes_corriente": "370176.16",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "16987792.30"
+    },
+    {
+      "numero_cuota": 3,
+      "fecha_vencimiento": "2026-06-01",
+      "abono_capital": "1551436.08",
+      "interes_corriente": "339755.85",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "15436356.22"
+    },
+    {
+      "numero_cuota": 4,
+      "fecha_vencimiento": "2026-07-01",
+      "abono_capital": "1582464.81",
+      "interes_corriente": "308727.12",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "13853891.41"
+    },
+    {
+      "numero_cuota": 5,
+      "fecha_vencimiento": "2026-08-01",
+      "abono_capital": "1614114.10",
+      "interes_corriente": "277077.83",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "12239777.31"
+    },
+    {
+      "numero_cuota": 6,
+      "fecha_vencimiento": "2026-09-01",
+      "abono_capital": "1646396.38",
+      "interes_corriente": "244795.55",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "10593380.93"
+    },
+    {
+      "numero_cuota": 7,
+      "fecha_vencimiento": "2026-10-01",
+      "abono_capital": "1679324.31",
+      "interes_corriente": "211867.62",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "8914056.62"
+    },
+    {
+      "numero_cuota": 8,
+      "fecha_vencimiento": "2026-11-01",
+      "abono_capital": "1712910.80",
+      "interes_corriente": "178281.13",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "7201145.82"
+    },
+    {
+      "numero_cuota": 9,
+      "fecha_vencimiento": "2026-12-01",
+      "abono_capital": "1747169.01",
+      "interes_corriente": "144022.92",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "5453976.81"
+    },
+    {
+      "numero_cuota": 10,
+      "fecha_vencimiento": "2027-01-01",
+      "abono_capital": "1782112.39",
+      "interes_corriente": "109079.54",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "3671864.42"
+    },
+    {
+      "numero_cuota": 11,
+      "fecha_vencimiento": "2027-02-01",
+      "abono_capital": "1817754.64",
+      "interes_corriente": "73437.29",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.93",
+      "saldo_capital": "1854109.78"
+    },
+    {
+      "numero_cuota": 12,
+      "fecha_vencimiento": "2027-03-01",
+      "abono_capital": "1854109.78",
+      "interes_corriente": "37082.20",
+      "seguro_vida": "0.00",
+      "otros_conceptos": "0.00",
+      "valor_total": "1891191.98",
+      "saldo_capital": "0.00"
+    }
+  ],
+  "totales": {
+    "capital": "20000000.00",
+    "intereses": "2694303.21",
+    "seguros": "0.00",
+    "otros_conceptos": "0.00",
+    "total_pagar": "22694303.21"
+  }
+}

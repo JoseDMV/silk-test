@@ -66,8 +66,20 @@ curl -i http://127.0.0.1:8000/api/v1/disponibilidad
 
 La primera ruta comprueba que Flask responde; la segunda verifica su conexión a PostgreSQL.
 La aplicación usa Application Factory, un Blueprint, errores centralizados y registros JSON.
-Las rutas financieras se implementarán a continuación.
+El simulador `POST /api/v1/loans/simulate` ya calcula cuota fija y abono constante a capital,
+con conversión de tasas NMV y EA. La creación de créditos y sus pagos se implementarán después.
 Ver [documentación de la API](documentacion/api.md) para las respuestas, errores y ejecución con Gunicorn.
+
+Para simular el crédito del ejercicio:
+
+```bash
+curl --silent --show-error \
+  --json @ejemplos/simulacion_cuota_fija.json \
+  http://127.0.0.1:8000/api/v1/loans/simulate | python3 -m json.tool
+```
+
+El [recorrido del código del simulador](documentacion/simulador.md) explica cada archivo,
+las fórmulas, el redondeo y las decisiones de entrada y salida.
 
 ## Verificación
 
@@ -113,7 +125,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. Los modelos ORM, las rutas financieras y sus cálculos se desarrollarán en las etapas siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Los modelos ORM, la creación de créditos, los pagos y los extractos se desarrollarán en las etapas siguientes.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).

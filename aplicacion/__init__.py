@@ -5,13 +5,17 @@ from flask import Flask
 
 from aplicacion.errores import registrar_errores
 from aplicacion.extensiones import base_datos
+from aplicacion.json_decimal import ProveedorJSONDecimal
 from aplicacion.registros import configurar_registros
+from aplicacion.rutas.creditos import creditos
 from aplicacion.rutas.diagnostico import diagnostico
 from utilidades.configuracion_bd import obtener_url
 
 
 def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
     aplicacion = Flask(__name__)
+    aplicacion.json = ProveedorJSONDecimal(aplicacion)
+    aplicacion.json.sort_keys = False
     aplicacion.config.from_mapping(
         SQLALCHEMY_TRACK_MODIFICATIONS=False,
         SQLALCHEMY_ENGINE_OPTIONS={
@@ -30,4 +34,5 @@ def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
     configurar_registros(aplicacion)
     registrar_errores(aplicacion)
     aplicacion.register_blueprint(diagnostico, url_prefix="/api/v1")
+    aplicacion.register_blueprint(creditos, url_prefix="/api/v1")
     return aplicacion
