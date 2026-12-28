@@ -6,9 +6,11 @@ from aplicacion.extensiones import base_datos
 from aplicacion.fechas import fecha_negocio
 from aplicacion.servicios.creditos import crear_credito
 from aplicacion.servicios.errores import ErrorOperacion
+from aplicacion.servicios.extractos import generar_extracto
 from aplicacion.servicios.pagos import registrar_pago
 from aplicacion.servicios.simulacion import ErrorSimulacion, simular_credito
 from aplicacion.validaciones.creditos import validar_creacion
+from aplicacion.validaciones.extractos import validar_corte
 from aplicacion.validaciones.pagos import validar_pago
 from aplicacion.validaciones.simulacion import validar_simulacion
 
@@ -58,3 +60,18 @@ def registrar(loan_id):
     respuesta = jsonify(resultado)
     respuesta.headers["X-Pago-Repetido"] = "true" if repetido else "false"
     return respuesta, 200 if repetido else 201
+
+
+@creditos.get("/loans/<uuid:loan_id>/statement")
+def consultar_extracto(loan_id):
+    fecha_actual = fecha_negocio()
+    fecha_corte = validar_corte(request.args, fecha_actual)
+    try:
+        resultado = generar_extracto(base_datos.session, loan_id, fecha_corte, fecha_actual)
+    except ErrorOperacion as error:
+        raise ErrorAplicacion(str(error), error.codigo, error.estado_http) from error
+    except OperationalError as error:
+        raise ErrorAplicacion("Database unavailable.", "BASE_DATOS_NO_DISPONIBLE", 503) from error
+    respuesta = jsonify(resultado)
+    respuesta.headers["Cache-Control"] = "no-store"
+    return respuesta

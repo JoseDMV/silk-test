@@ -1,0 +1,27 @@
+Extracto al 2026-12-28
+Crédito: 539acc1c-b915-4764-9170-fddb78287774
+Estado registrado: al_dia
+Estado por saldos al corte: al_dia
+Capital pendiente: 19000000.00 COP
+Interés corriente pendiente: 0.00 COP
+Interés de mora pendiente: 0.00 COP
+Total pendiente al corte: 19000000.00 COP
+Días de mora: 0
+Pagos registrados al corte: 1
+Cuotas pagadas: 0; pendientes: 12
+Requiere contabilizar intereses: False
+Historial requiere reparación: False
+Cuota | Vencimiento | Estado | Pendiente reconocido/proyectado COP
+    1 | 2027-01-28 | parcial | 491191.93
+    2 | 2027-02-28 | pendiente | 1521015.77
+    3 | 2027-03-28 | pendiente | 1551436.08
+    4 | 2027-04-28 | pendiente | 1582464.81
+    5 | 2027-05-28 | pendiente | 1614114.10
+    6 | 2027-06-28 | pendiente | 1646396.38
+    7 | 2027-07-28 | pendiente | 1679324.31
+    8 | 2027-08-28 | pendiente | 1712910.80
+    9 | 2027-09-28 | pendiente | 1747169.01
+   10 | 2027-10-28 | pendiente | 1782112.39
+   11 | 2027-11-28 | pendiente | 1817754.64
+   12 | 2027-12-28 | pendiente | 1854109.78
+Consulta GET de lectura; no registra cargos, pagos ni asientos.

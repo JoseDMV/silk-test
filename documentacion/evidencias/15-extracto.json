@@ -1,0 +1,552 @@
+{
+  "fecha_corte": "2026-12-28",
+  "credito": {
+    "id": "539acc1c-b915-4764-9170-fddb78287774",
+    "cliente_id": "11111111-1111-4111-8111-111111111111",
+    "monto_solicitado": "20000000.00",
+    "monto_aprobado": "20000000.00",
+    "fecha_desembolso": "2026-12-28",
+    "tipo_tasa": "NMV",
+    "tasa_original": "0.240000000000",
+    "tasa_efectiva_anual": "0.268241794563",
+    "plazo_meses": 12,
+    "modalidad_pago": "cuota_fija",
+    "saldo_capital": "19000000.00",
+    "estado_registrado": "al_dia",
+    "estado_al_corte": "al_dia"
+  },
+  "resumen": {
+    "capital_pendiente": "19000000.00",
+    "intereses_corrientes_causados_no_cobrados": "0.00",
+    "intereses_mora_pendientes": "0.00",
+    "seguros_pendientes": "0.00",
+    "costas_pendientes": "0.00",
+    "total_pendiente": "19000000.00",
+    "total_vencido": "0.00",
+    "dias_mora": 0,
+    "mora_liquidada_total": "0.00"
+  },
+  "causacion": {
+    "interes_corriente_contabilizado_pendiente": "0.00",
+    "interes_corriente_por_contabilizar": "0.00",
+    "interes_mora_contabilizado_pendiente": "0.00",
+    "interes_mora_por_contabilizar": "0.00",
+    "requiere_contabilizacion": false,
+    "historial_requiere_reparacion": false
+  },
+  "cuotas_pagadas": [],
+  "cuotas_pendientes": [
+    {
+      "id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+      "numero": 1,
+      "fecha_vencimiento": "2027-01-28",
+      "estado": "parcial",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1491191.93",
+        "interes_corriente": "400000.00",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "18508808.07"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1491191.93",
+        "total": "1491191.93"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1000000.00",
+        "total": "1000000.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "491191.93",
+        "total": "491191.93"
+      },
+      "aplicaciones": [
+        {
+          "cargo_id": "80e6548c-b5df-493c-868d-363838ba41a6",
+          "cuota_id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+          "concepto": "capital",
+          "importe_aplicado": "1000000.00",
+          "pago_id": "640b157a-312e-4170-9c5f-5c8bb4d4d245",
+          "fecha_pago": "2026-12-28"
+        }
+      ]
+    },
+    {
+      "id": "e5499c60-3435-4df0-9ef3-fdf0760dbd6a",
+      "numero": 2,
+      "fecha_vencimiento": "2027-02-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1521015.77",
+        "interes_corriente": "370176.16",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "16987792.30"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1521015.77",
+        "total": "1521015.77"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1521015.77",
+        "total": "1521015.77"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "dd4704cc-aba7-4ac4-98c0-6446cab32513",
+      "numero": 3,
+      "fecha_vencimiento": "2027-03-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1551436.08",
+        "interes_corriente": "339755.85",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "15436356.22"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1551436.08",
+        "total": "1551436.08"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1551436.08",
+        "total": "1551436.08"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce",
+      "numero": 4,
+      "fecha_vencimiento": "2027-04-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1582464.81",
+        "interes_corriente": "308727.12",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "13853891.41"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1582464.81",
+        "total": "1582464.81"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1582464.81",
+        "total": "1582464.81"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "62bfe633-32f8-458e-bda2-2a7037666510",
+      "numero": 5,
+      "fecha_vencimiento": "2027-05-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1614114.10",
+        "interes_corriente": "277077.83",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "12239777.31"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1614114.10",
+        "total": "1614114.10"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1614114.10",
+        "total": "1614114.10"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "92e89df8-6c36-4a09-92a0-a8e6b9d13b68",
+      "numero": 6,
+      "fecha_vencimiento": "2027-06-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1646396.38",
+        "interes_corriente": "244795.55",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "10593380.93"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1646396.38",
+        "total": "1646396.38"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1646396.38",
+        "total": "1646396.38"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "a1bdad19-b9a3-48b7-b49e-b23f77becbf0",
+      "numero": 7,
+      "fecha_vencimiento": "2027-07-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1679324.31",
+        "interes_corriente": "211867.62",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "8914056.62"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1679324.31",
+        "total": "1679324.31"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1679324.31",
+        "total": "1679324.31"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "74896479-c7c1-41d9-a940-755c34352220",
+      "numero": 8,
+      "fecha_vencimiento": "2027-08-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1712910.80",
+        "interes_corriente": "178281.13",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "7201145.82"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1712910.80",
+        "total": "1712910.80"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1712910.80",
+        "total": "1712910.80"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "b1ad8e30-d5bc-496b-9656-0e1a51237603",
+      "numero": 9,
+      "fecha_vencimiento": "2027-09-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1747169.01",
+        "interes_corriente": "144022.92",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "5453976.81"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1747169.01",
+        "total": "1747169.01"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1747169.01",
+        "total": "1747169.01"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "b996a146-ae70-4657-8673-97e2a34b31ed",
+      "numero": 10,
+      "fecha_vencimiento": "2027-10-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1782112.39",
+        "interes_corriente": "109079.54",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "3671864.42"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1782112.39",
+        "total": "1782112.39"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1782112.39",
+        "total": "1782112.39"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "eac1636d-a22d-4a06-89c2-7ba7f99cc34d",
+      "numero": 11,
+      "fecha_vencimiento": "2027-11-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1817754.64",
+        "interes_corriente": "73437.29",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.93",
+        "saldo_capital_proyectado": "1854109.78"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1817754.64",
+        "total": "1817754.64"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1817754.64",
+        "total": "1817754.64"
+      },
+      "aplicaciones": []
+    },
+    {
+      "id": "2ff3ec63-8e48-4933-8726-615f2eab2500",
+      "numero": 12,
+      "fecha_vencimiento": "2027-12-28",
+      "estado": "pendiente",
+      "dias_mora": 0,
+      "programado": {
+        "capital": "1854109.78",
+        "interes_corriente": "37082.20",
+        "seguro": "0.00",
+        "otros_conceptos": "0.00",
+        "total": "1891191.98",
+        "saldo_capital_proyectado": "0.00"
+      },
+      "generado_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1854109.78",
+        "total": "1854109.78"
+      },
+      "aplicado": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "0.00",
+        "total": "0.00"
+      },
+      "pendiente_al_corte": {
+        "costas_judiciales": "0.00",
+        "seguro": "0.00",
+        "interes_mora": "0.00",
+        "interes_corriente": "0.00",
+        "capital": "1854109.78",
+        "total": "1854109.78"
+      },
+      "aplicaciones": []
+    }
+  ],
+  "pagos": [
+    {
+      "id": "640b157a-312e-4170-9c5f-5c8bb4d4d245",
+      "fecha_pago": "2026-12-28",
+      "monto": "1000000.00",
+      "medio_pago": "PSE",
+      "referencia_pago": "DEMO-PSE-001",
+      "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+      "aplicaciones": [
+        {
+          "cargo_id": "80e6548c-b5df-493c-868d-363838ba41a6",
+          "cuota_id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+          "concepto": "capital",
+          "importe_aplicado": "1000000.00"
+        }
+      ]
+    }
+  ],
+  "cargos_generales": [],
+  "conciliacion": {
+    "saldo_capital_materializado": "19000000.00",
+    "saldo_capital_consistente": true
+  }
+}

@@ -1,0 +1,3 @@
+Dos consultas HTTP GET devolvieron el mismo extracto.
+El inventario de las doce tablas no cambió.
+No se registraron cargos, pagos ni asientos.

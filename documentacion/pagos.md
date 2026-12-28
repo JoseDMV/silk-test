@@ -1,7 +1,7 @@
 # Registro de pagos y causación
 
 Este paso implementa EP-3, `POST /api/v1/loans/{loan_id}/payments`, de la Parte 2.
-Están disponibles tres de los cuatro endpoints. El extracto será el siguiente paso.
+El [extracto](extractos.md) completa los cuatro endpoints y reutiliza el cálculo de intereses sin contabilizarlo durante el GET.
 
 ## Archivos nuevos y conexiones
 
@@ -136,7 +136,7 @@ podría alterar el orden de aplicación. La reparación auditada se resolverá e
 También se comprueban los cargos originales de capital y el saldo materializado antes
 de aceptar dinero nuevo.
 
-La rutina se ejecuta al registrar pagos nuevos. Todavía no hay un cron ni una tarea
+La contabilización se ejecuta al registrar pagos nuevos. La función compartida `proyectar_intereses()` también alimenta el extracto, sin generar escrituras en esa consulta. Todavía no hay un cron ni una tarea
 programada instalada; el procesamiento diario independiente y la recuperación de datos
 históricos se completarán en la Parte 5.
 

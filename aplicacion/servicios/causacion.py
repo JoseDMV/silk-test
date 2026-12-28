@@ -1,4 +1,5 @@
 from collections import defaultdict
+from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, localcontext
 
@@ -22,6 +23,29 @@ from aplicacion.servicios.contabilidad import (
 from aplicacion.servicios.errores import ErrorOperacion
 from aplicacion.servicios.finanzas import calcular_interes_simple, limitar_tasas
 from aplicacion.servicios.simulacion import convertir_tasas, redondear_importe
+
+
+@dataclass(frozen=True)
+class InteresDiario:
+    cuota: Cuota
+    fecha: date
+    concepto: str
+    importe: Decimal
+    base: Decimal
+    tasa: Decimal
+    certificacion: TasaUsura
+
+    @property
+    def referencia(self) -> str:
+        return f"{self.concepto}:{self.cuota.id}:{self.fecha.isoformat()}"
+
+
+@dataclass(frozen=True)
+class ProyeccionIntereses:
+    cuotas: list[Cuota]
+    cargos: list[Cargo]
+    pagos: list[Pago]
+    intereses: list[InteresDiario]
 
 
 def registrar_interes(
@@ -99,13 +123,23 @@ def registrar_interes(
     return 1
 
 
-def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
+def proyectar_intereses(
+    sesion,
+    credito: Credito,
+    hasta: date,
+    *,
+    historico: bool = False,
+    bloquear_certificaciones: bool = False,
+) -> ProyeccionIntereses:
     with localcontext() as contexto:
         contexto.prec = 50
         cuotas = sesion.scalars(
             select(Cuota).where(Cuota.credito_id == credito.id).order_by(Cuota.numero)
         ).all()
-        cargos = sesion.scalars(select(Cargo).where(Cargo.credito_id == credito.id)).all()
+        consulta_cargos = select(Cargo).where(Cargo.credito_id == credito.id)
+        if historico:
+            consulta_cargos = consulta_cargos.where(Cargo.fecha_causacion <= hasta)
+        cargos = sesion.scalars(consulta_cargos).all()
         capitales = [cargo for cargo in cargos if cargo.concepto == "capital"]
         por_cuota = {cargo.cuota_id: cargo for cargo in capitales}
         if (
@@ -122,7 +156,10 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
             raise ErrorOperacion(
                 "Principal charges require reconciliation.", "SALDO_INCONSISTENTE", 409
             )
-        pagos = sesion.scalars(select(Pago).where(Pago.credito_id == credito.id)).all()
+        consulta_pagos = select(Pago).where(Pago.credito_id == credito.id)
+        if historico:
+            consulta_pagos = consulta_pagos.where(Pago.fecha_pago <= hasta)
+        pagos = sesion.scalars(consulta_pagos).all()
         ultima_fecha_pago = max((pago.fecha_pago for pago in pagos), default=None)
         if any(pago.fecha_pago < credito.fecha_desembolso for pago in pagos):
             raise ErrorOperacion(
@@ -136,7 +173,9 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
             select(Pago.fecha_pago, AplicacionPago.cargo_id, AplicacionPago.importe_aplicado)
             .join(AplicacionPago, AplicacionPago.pago_id == Pago.id)
             .join(Cargo, Cargo.id == AplicacionPago.cargo_id)
-            .where(Pago.credito_id == credito.id, Cargo.concepto == "capital")
+            .where(
+                Pago.credito_id == credito.id, Cargo.concepto == "capital", Pago.fecha_pago <= hasta
+            )
             .order_by(Pago.fecha_pago, Pago.id)
         ).all()
         saldos = {cargo.id: cargo.importe for cargo in capitales}
@@ -146,12 +185,12 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
         saldo_actual = sum(saldos.values(), Decimal("0.00")) - sum(
             (importe for _, _, importe in aplicaciones), Decimal("0.00")
         )
-        if saldo_actual != credito.saldo_capital:
+        if not historico and saldo_actual != credito.saldo_capital:
             raise ErrorOperacion(
                 "Principal balance requires reconciliation.", "SALDO_INCONSISTENTE", 409
             )
         mensual, _ = convertir_tasas(credito.tasa_original, credito.tipo_tasa)
-        certificaciones = sesion.scalars(
+        consulta_certificaciones = (
             select(TasaUsura)
             .where(
                 TasaUsura.modalidad_credito == "consumo_ordinario",
@@ -159,13 +198,14 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
                 TasaUsura.vigente_hasta >= credito.fecha_desembolso,
             )
             .order_by(TasaUsura.vigente_desde)
-            .with_for_update(read=True)
-        ).all()
-        existentes = {cargo.referencia_origen: cargo for cargo in cargos}
+        )
+        if bloquear_certificaciones:
+            consulta_certificaciones = consulta_certificaciones.with_for_update(read=True)
+        certificaciones = sesion.scalars(consulta_certificaciones).all()
         acumulado_corriente = defaultdict(lambda: Decimal(0))
         acumulado_mora = defaultdict(lambda: Decimal(0))
         indice_periodo = 0
-        nuevos = 0
+        calculos = []
         tasas_por_certificacion = {}
         dia = credito.fecha_desembolso
         while dia < hasta:
@@ -212,18 +252,10 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
                     base, corriente, 1, dias_periodo
                 )
                 importe = redondear_importe(acumulado_corriente[cuota.id]) - anterior
-                nuevos += registrar_interes(
-                    sesion,
-                    credito,
-                    cuota,
-                    dia,
-                    "interes_corriente",
-                    importe,
-                    existentes,
-                    ultima_fecha_pago,
-                    base,
-                    corriente,
-                    certificacion,
+                calculos.append(
+                    InteresDiario(
+                        cuota, dia, "interes_corriente", importe, base, corriente, certificacion
+                    )
                 )
             for cuota in cuotas[:indice_periodo]:
                 cargo = por_cuota[cuota.id]
@@ -231,17 +263,29 @@ def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
                 anterior = redondear_importe(acumulado_mora[cuota.id])
                 acumulado_mora[cuota.id] += calcular_interes_simple(base, mora, 1)
                 importe = redondear_importe(acumulado_mora[cuota.id]) - anterior
-                nuevos += registrar_interes(
-                    sesion,
-                    credito,
-                    cuota,
-                    dia,
-                    "interes_mora",
-                    importe,
-                    existentes,
-                    ultima_fecha_pago,
-                    base,
-                    mora,
-                    certificacion,
+                calculos.append(
+                    InteresDiario(cuota, dia, "interes_mora", importe, base, mora, certificacion)
                 )
-        return nuevos
+        return ProyeccionIntereses(cuotas, cargos, pagos, calculos)
+
+
+def causar_intereses(sesion, credito: Credito, hasta: date) -> int:
+    proyeccion = proyectar_intereses(sesion, credito, hasta, bloquear_certificaciones=True)
+    existentes = {cargo.referencia_origen: cargo for cargo in proyeccion.cargos}
+    ultima_fecha_pago = max((pago.fecha_pago for pago in proyeccion.pagos), default=None)
+    nuevos = 0
+    for calculo in proyeccion.intereses:
+        nuevos += registrar_interes(
+            sesion,
+            credito,
+            calculo.cuota,
+            calculo.fecha,
+            calculo.concepto,
+            calculo.importe,
+            existentes,
+            ultima_fecha_pago,
+            calculo.base,
+            calculo.tasa,
+            calculo.certificacion,
+        )
+    return nuevos

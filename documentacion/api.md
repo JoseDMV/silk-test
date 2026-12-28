@@ -27,6 +27,7 @@ Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic
 | POST | `/api/v1/loans/simulate` | Obtener el plan completo de amortización y sus totales. |
 | POST | `/api/v1/loans` | Crear un crédito con cuotas y asiento de desembolso. |
 | POST | `/api/v1/loans/{loan_id}/payments` | Registrar un pago idempotente, aplicar cargos y actualizar saldo. |
+| GET | `/api/v1/loans/{loan_id}/statement` | Consultar el extracto actual o histórico sin registrar movimientos. |
 
 ### Salud
 
@@ -207,6 +208,50 @@ uv run python -m utilidades.demostrar_pago
 El comando sí registra el primer pago y repite exactamente la misma solicitud; las
 siguientes ejecuciones recuperan esa misma respuesta. Consultar [la demostración](pagos.md#demostración-local).
 
+## Consultar el extracto
+
+```text
+GET /api/v1/loans/{loan_id}/statement
+GET /api/v1/loans/{loan_id}/statement?fecha_corte=2026-12-28
+```
+
+`fecha_corte` es opcional y por defecto utiliza hoy en Bogotá. Debe ser una fecha válida
+`YYYY-MM-DD`, no futura ni anterior al desembolso. Se rechazan parámetros desconocidos
+y fechas repetidas. La consulta es de cierre de día e ignora pagos y causaciones posteriores
+al corte.
+
+Devuelve `200`, `Cache-Control: no-store` y estas secciones:
+
+- `credito`: condiciones, capital pendiente, estado registrado y estado por saldos al corte.
+- `resumen`: capital, intereses corrientes generados no cobrados, mora, seguros, costas, totales y días de mora.
+- `causacion`: intereses contabilizados pendientes frente a los pendientes de contabilizar.
+- `cuotas_pagadas` y `cuotas_pendientes`: valores programados, generados, aplicados, pendientes y detalle de pagos.
+- `pagos`: referencias, medios y distribución de cada pago.
+- `cargos_generales`: cargos no asociados a una cuota.
+- `conciliacion`: coherencia del capital reconstruido con el materializado, solo para un corte actual.
+
+No escribe cargos ni asientos, ni cambia el estado del crédito. Los intereses calculados
+que todavía no estén contabilizados se identifican expresamente; no se cobran intereses
+futuros del plan por incluirlos como programados.
+
+| Estado | Código | Motivo |
+| --- | --- | --- |
+| 422 | `DATOS_INVALIDOS` | Parámetro desconocido, fecha inválida, repetida o futura. |
+| 422 | `FECHA_CORTE_INVALIDA` | Corte anterior al desembolso. |
+| 404 | `CREDITO_NO_ENCONTRADO` | Crédito inexistente; un UUID de ruta mal formado también devuelve 404. |
+| 409 | `CREDITO_SIN_DESEMBOLSO` | El crédito todavía no fue desembolsado. |
+| 409 | `SALDO_INCONSISTENTE` | Los cargos originales de capital no permiten reconstruir la deuda. |
+| 409 | `HISTORIAL_INCONSISTENTE` | Las causaciones registradas contradicen el cálculo o hay referencias temporales incompatibles. |
+| 503 | `TASA_USURA_NO_DISPONIBLE` | Falta una certificación necesaria para el periodo consultado. |
+| 503 | `BASE_DATOS_NO_DISPONIBLE` | Fallo operativo al consultar PostgreSQL. |
+
+La guía [extractos.md](extractos.md) explica las cifras, los estados, los cortes y las
+banderas de conciliación. Para consultar el crédito de demostración y guardar la evidencia:
+
+```bash
+uv run python -m utilidades.mostrar_extracto
+```
+
 ## Errores
 
 Los errores HTTP, los de negocio y los inesperados comparten el siguiente formato.
@@ -245,19 +290,18 @@ estado HTTP y duración. Los fallos incluyen el tipo de excepción, sin su mensa
 No se incluyen cuerpos, parámetros de consulta, cabeceras de autorización ni valores
 SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
 
-## Rutas del examen pendientes
+## Cobertura del enunciado
 
-Las siguientes rutas conservan exactamente los nombres del enunciado. Se implementarán
-en los próximos pasos; todavía no están disponibles:
-
-- `GET /api/v1/loans/{loan_id}/statement`
+Los cuatro endpoints de la Parte 2 están implementados y sus rutas conservan los nombres
+del PDF. Los requisitos teóricos de AWS, la presentación financiera y las herramientas
+de reparación y conciliación se completarán en sus respectivas partes.
 
 ## Organización
 
 - `aplicacion/__init__.py`: función `crear_aplicacion`, configuración y registro de módulos.
 - `aplicacion/extensiones.py`: instancia compartida de SQLAlchemy, inicializada por aplicación.
 - `aplicacion/rutas/diagnostico.py`: Blueprint con las rutas de diagnóstico.
-- `aplicacion/rutas/creditos.py`: Blueprint de simulación, creación y pagos.
+- `aplicacion/rutas/creditos.py`: Blueprint de simulación, creación, pagos y extractos.
 - `aplicacion/validaciones/simulacion.py`: validación y conversión de entradas.
 - `aplicacion/servicios/simulacion.py`: cálculos financieros y plan de amortización.
 - `aplicacion/servicios/creditos.py`: elegibilidad y creación transaccional.
@@ -265,6 +309,7 @@ en los próximos pasos; todavía no están disponibles:
 - `aplicacion/servicios/pagos.py`: registro transaccional de pagos.
 - `aplicacion/servicios/causacion.py`: reconocimiento diario de intereses.
 - `aplicacion/servicios/idempotencia.py`: normalización y control de reintentos.
+- `aplicacion/servicios/extractos.py`: informe por fecha de corte sin escrituras.
 - `aplicacion/json_decimal.py`: lectura de decimales JSON sin pasar por `float`.
 - `aplicacion/errores.py`: formato y manejo central de errores.
 - `aplicacion/registros.py`: registros JSON y seguimiento de solicitudes.
@@ -273,7 +318,7 @@ en los próximos pasos; todavía no están disponibles:
 La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
 Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia. Las doce tablas ya cuentan con
 [modelos ORM](modelos_sqlalchemy.md). La creación y los pagos utilizan transacciones completas;
-el extracto vendrá después.
+el extracto usa una transacción de lectura consistente.
 
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)
