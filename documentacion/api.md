@@ -153,8 +153,9 @@ en los próximos pasos; todavía no están disponibles:
 - `wsgi.py`: entrada para Gunicorn.
 
 La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
-Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia; los modelos ORM y las operaciones
-transaccionales de creación y pago de créditos vendrán después.
+Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia. Las doce tablas ya cuentan con
+[modelos ORM](modelos_sqlalchemy.md); las operaciones transaccionales de creación y pago
+de créditos vendrán después.
 
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)

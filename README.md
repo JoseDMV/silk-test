@@ -81,6 +81,16 @@ curl --silent --show-error \
 El [recorrido del código del simulador](documentacion/simulador.md) explica cada archivo,
 las fórmulas, el redondeo y las decisiones de entrada y salida.
 
+Los [modelos SQLAlchemy](documentacion/modelos_sqlalchemy.md) representan las doce tablas.
+Para comprobar sus mapeos contra la base local:
+
+```bash
+uv run python -m utilidades.verificar_modelos
+uv run alembic check
+```
+
+Los modelos no crean ni migran tablas al arrancar Flask. Alembic sigue administrando el esquema.
+
 ## Verificación
 
 ```bash
@@ -110,6 +120,14 @@ uv run python -m utilidades.generar_diccionario
 La base local utiliza el usuario de desarrollo de la imagen PostgreSQL. Una instalación de
 producción requiere separar los permisos de migración y los de operación de la API.
 
+## Respuestas del examen
+
+- [Ejercicio 1: modelo de datos](ejercicio1/respuestas.md).
+- [Ejercicio 2: implementación de la API](ejercicio2/respuestas.md).
+- [Ejercicio 3: arquitectura AWS](ejercicio3/respuestas.md).
+- [Ejercicio 4: finanzas y contabilidad](ejercicio4/respuestas.md).
+- [Ejercicio 5: diagnóstico y reparación](ejercicio5/respuestas.md).
+
 ## Recorrido
 
 1. Modelo de datos PostgreSQL, restricciones, índices y diagrama ER en draw.io.
@@ -125,7 +143,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Los modelos ORM, la creación de créditos, los pagos y los extractos se desarrollarán en las etapas siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación de créditos, los pagos y los extractos se desarrollarán en las etapas siguientes.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).

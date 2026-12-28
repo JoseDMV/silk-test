@@ -6,6 +6,7 @@ from flask import Flask
 from aplicacion.errores import registrar_errores
 from aplicacion.extensiones import base_datos
 from aplicacion.json_decimal import ProveedorJSONDecimal
+from aplicacion.modelos import configurar_modelos
 from aplicacion.registros import configurar_registros
 from aplicacion.rutas.creditos import creditos
 from aplicacion.rutas.diagnostico import diagnostico
@@ -31,6 +32,7 @@ def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
         aplicacion.config["SQLALCHEMY_DATABASE_URI"] = obtener_url()
 
     base_datos.init_app(aplicacion)
+    configurar_modelos()
     configurar_registros(aplicacion)
     registrar_errores(aplicacion)
     aplicacion.register_blueprint(diagnostico, url_prefix="/api/v1")

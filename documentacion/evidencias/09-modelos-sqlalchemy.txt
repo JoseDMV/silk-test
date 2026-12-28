@@ -1,0 +1,14 @@
+Modelos SQLAlchemy registrados: 12
+  AplicacionPago -> aplicaciones_pago: 0 registros
+  AsientoContable -> asientos_contables: 0 registros
+  Cargo -> cargos: 0 registros
+  Cliente -> clientes: 0 registros
+  Credito -> creditos: 0 registros
+  CuentaContable -> cuentas_contables: 0 registros
+  Cuota -> cuotas: 0 registros
+  EventoAuditoria -> eventos_auditoria: 0 registros
+  MovimientoContable -> movimientos_contables: 0 registros
+  Pago -> pagos: 0 registros
+  ProvisionCartera -> provisiones_cartera: 0 registros
+  TasaUsura -> tasas_usura: 0 registros
+Verificación de lectura completada; no se crearon registros.
