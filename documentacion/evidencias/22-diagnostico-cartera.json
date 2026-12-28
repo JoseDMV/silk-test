@@ -1,0 +1,27 @@
+{
+  "fecha_corte": "2026-12-28",
+  "solo_lectura": true,
+  "advertencias": [
+    "Estado y saldo registrados son actuales; un corte anterior no reconstruye esos campos."
+  ],
+  "consultas": {
+    "asientos_descuadrados": [],
+    "capital_inconsistente": [],
+    "cartera_vs_libro": [],
+    "creditos_mora_mayor_30": [],
+    "pagos_duplicados": [],
+    "pagos_sin_cuadre": [],
+    "referencias_conflictivas": []
+  },
+  "intereses": {
+    "creditos_revisados": 1,
+    "creditos_pendientes": 0,
+    "faltantes": [],
+    "diferencias": [],
+    "errores_proyeccion": []
+  },
+  "resumen": {
+    "hallazgos": 0,
+    "estado": "sin_hallazgos"
+  }
+}
