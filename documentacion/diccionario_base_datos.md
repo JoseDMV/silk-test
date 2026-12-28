@@ -93,6 +93,7 @@ Cabecera de un evento contable; solo persisten asientos confirmados y cuadrados.
 | `estado` | `estado_asiento` | No | `'borrador'::estado_asiento` | Borrador durante el armado; debe confirmarse antes del commit y después es inmutable. |
 | `asiento_revertido_id` | `uuid` | Sí | — | Asiento original del mismo crédito; requerido únicamente para una reversión. |
 | `creado_en` | `timestamp with time zone` | No | `CURRENT_TIMESTAMP` | Instante de creación con zona horaria. |
+| `asiento_sustituto_id` | `uuid` | Sí | — | Sustituto de un asiento heredado inválido, conservado sin editar sus líneas; el mayor utiliza el sustituto. |
 
 Restricciones y relaciones:
 
@@ -102,6 +103,9 @@ Restricciones y relaciones:
 - `asiento_reversion_mismo_credito`: `FOREIGN KEY (asiento_revertido_id, credito_id) REFERENCES asientos_contables(id, credito_id) ON DELETE RESTRICT`.
 - `asiento_reversion_unica`: `UNIQUE (asiento_revertido_id)`.
 - `asiento_reversion_valida`: `CHECK ((((tipo_evento = 'reversion'::tipo_evento_contable) = (asiento_revertido_id IS NOT NULL)) AND ((asiento_revertido_id IS NULL) OR (asiento_revertido_id <> id))))`.
+- `asiento_sustituto_distinto`: `CHECK (((asiento_sustituto_id IS NULL) OR (asiento_sustituto_id <> id)))`.
+- `asiento_sustituto_mismo_credito`: `FOREIGN KEY (asiento_sustituto_id, credito_id) REFERENCES asientos_contables(id, credito_id) ON DELETE RESTRICT`.
+- `asiento_sustituto_unico`: `UNIQUE (asiento_sustituto_id)`.
 - `asientos_contables_credito_id_fkey`: `FOREIGN KEY (credito_id) REFERENCES creditos(id) ON DELETE RESTRICT`.
 - `asientos_contables_pkey`: `PRIMARY KEY (id)`.
 - `asientos_contables_referencia_origen_check`: `CHECK ((btrim((referencia_origen)::text) <> ''::text))`.
@@ -111,6 +115,7 @@ Restricciones y relaciones:
 - `asiento_identidad_credito`: `CREATE UNIQUE INDEX asiento_identidad_credito ON public.asientos_contables USING btree (id, credito_id)`.
 - `asiento_origen_unico`: `CREATE UNIQUE INDEX asiento_origen_unico ON public.asientos_contables USING btree (credito_id, tipo_evento, referencia_origen)`.
 - `asiento_reversion_unica`: `CREATE UNIQUE INDEX asiento_reversion_unica ON public.asientos_contables USING btree (asiento_revertido_id)`.
+- `asiento_sustituto_unico`: `CREATE UNIQUE INDEX asiento_sustituto_unico ON public.asientos_contables USING btree (asiento_sustituto_id)`.
 - `asientos_contables_pkey`: `CREATE UNIQUE INDEX asientos_contables_pkey ON public.asientos_contables USING btree (id)`.
 - `idx_asientos_fecha`: `CREATE INDEX idx_asientos_fecha ON public.asientos_contables USING btree (credito_id, fecha_contable)`.
 
@@ -118,7 +123,7 @@ Validaciones por trigger:
 
 - `a_bloquear_asiento`: `CREATE TRIGGER a_bloquear_asiento BEFORE INSERT OR DELETE OR UPDATE ON public.asientos_contables FOR EACH ROW EXECUTE FUNCTION bloquear_credito_operacion()`.
 - `asiento_cuadrado`: `CREATE CONSTRAINT TRIGGER asiento_cuadrado AFTER INSERT OR UPDATE ON public.asientos_contables DEFERRABLE INITIALLY DEFERRED FOR EACH ROW EXECUTE FUNCTION comprobar_cabecera_asiento()`.
-- `b_proteger_asiento`: `CREATE TRIGGER b_proteger_asiento BEFORE DELETE OR UPDATE ON public.asientos_contables FOR EACH ROW EXECUTE FUNCTION proteger_asiento_confirmado()`.
+- `b_proteger_asiento`: `CREATE TRIGGER b_proteger_asiento BEFORE INSERT OR DELETE OR UPDATE ON public.asientos_contables FOR EACH ROW EXECUTE FUNCTION proteger_asiento_confirmado()`.
 
 ## `cargos`
 

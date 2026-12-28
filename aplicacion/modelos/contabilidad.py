@@ -93,6 +93,17 @@ class AsientoContable(base_datos.Model):
             name="asientos_contables_credito_id_fkey",
             ondelete="RESTRICT",
         ),
+        UniqueConstraint("asiento_sustituto_id", name="asiento_sustituto_unico"),
+        ForeignKeyConstraint(
+            ["asiento_sustituto_id", "credito_id"],
+            ["asientos_contables.id", "asientos_contables.credito_id"],
+            name="asiento_sustituto_mismo_credito",
+            ondelete="RESTRICT",
+        ),
+        CheckConstraint(
+            "asiento_sustituto_id IS NULL OR asiento_sustituto_id <> id",
+            name="asiento_sustituto_distinto",
+        ),
         CheckConstraint(
             (
                 "(tipo_evento = 'reversion'::tipo_evento_contable) = "
@@ -154,6 +165,14 @@ class AsientoContable(base_datos.Model):
         DateTime(timezone=True),
         server_default=text("CURRENT_TIMESTAMP"),
         comment="Instante de creación con zona horaria.",
+    )
+
+    asiento_sustituto_id: Mapped[UUID | None] = mapped_column(
+        Uuid,
+        comment=(
+            "Sustituto de un asiento heredado inválido, conservado sin editar sus líneas; "
+            "el mayor utiliza el sustituto."
+        ),
     )
 
     credito: Mapped[Credito] = relationship(back_populates="asientos")

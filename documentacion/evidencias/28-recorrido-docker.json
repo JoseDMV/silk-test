@@ -1,0 +1,47 @@
+{
+  "entorno": "silk-validacion; volumen temporal independiente de la demostración",
+  "resultado": "correcto",
+  "recorrido": [
+    {
+      "ruta": "/api/v1/salud",
+      "http": 200,
+      "respuesta": {
+        "estado": "activo"
+      }
+    },
+    {
+      "ruta": "/api/v1/disponibilidad",
+      "http": 200,
+      "respuesta": {
+        "estado": "disponible",
+        "base_datos": "conectada"
+      }
+    },
+    {
+      "paso": "simular",
+      "http": 200,
+      "cuotas": 12
+    },
+    {
+      "paso": "crear_credito",
+      "http": 201,
+      "credito_id": "726ff6b8-d489-4e69-8a1f-4f88cbeca112"
+    },
+    {
+      "paso": "registrar_pago",
+      "http": 201,
+      "saldo_capital": "900000.00"
+    },
+    {
+      "paso": "repetir_callback",
+      "http": 200,
+      "misma_respuesta": true
+    },
+    {
+      "paso": "consultar_extracto",
+      "http": 200,
+      "pagos": 1,
+      "capital_pendiente": "900000.00"
+    }
+  ]
+}

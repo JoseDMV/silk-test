@@ -22,5 +22,6 @@ WHERE p.fecha_pago <= CAST(:fecha_corte AS date)
     OR p.monto <> COALESCE(l.haber, 0)
     OR p.monto <> COALESCE(l.bancos, 0)
     OR a.estado IS DISTINCT FROM 'confirmado'
+    OR a.asiento_sustituto_id IS NOT NULL
     OR a.tipo_evento NOT IN ('recaudo', 'ajuste'))
 ORDER BY p.fecha_pago, p.id;

@@ -71,6 +71,11 @@ El orden de imputación exigido por el enunciado es: costas judiciales, seguros,
 Cada movimiento tendrá un importe positivo en débito o en crédito, nunca en ambos. Al confirmar un asiento se exigirá un mínimo de dos líneas y la igualdad entre sus sumas. El esquema utiliza triggers de restricción diferidos para comprobar ese cuadre al confirmar la transacción. El asiento comienza en `borrador` y debe pasar a `confirmado` antes del commit; no puede persistir incompleto.
 
 Las correcciones financieras conservarán el registro original y su trazabilidad mediante reversión y reemplazo cuando corresponda. Se registrarán el motivo y la relación entre el asiento original y el de reversión.
+La migración `0002_reparacion_asientos` agrega `asiento_sustituto_id` para conservar
+registros heredados que ya eran inválidos sin editar sus líneas. Solo esos registros,
+con evidencia previa y un ajuste válido del mismo crédito y fecha, admiten el enlace.
+Los originales sustituidos se presentan aparte y se excluyen del mayor vigente;
+los asientos válidos siguen requiriendo reversión. Ver el procedimiento del ejercicio 5.
 
 El `saldo_capital` del crédito será un valor materializado para las consultas, actualizado en la misma transacción del pago. Podrá reconstruirse desde el desembolso y las aplicaciones a capital; la conciliación comprobará esa igualdad.
 

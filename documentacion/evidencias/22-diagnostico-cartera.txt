@@ -8,6 +8,7 @@ Hallazgos SQL (filas o grupos, no clientes únicos):
   pagos_duplicados: 0
   pagos_sin_cuadre: 0
   referencias_conflictivas: 0
+Asientos legados conservados con sustituto: 0
 Créditos con intereses revisados: 1
 Créditos pendientes de revisar: 0
 Causaciones diarias faltantes: 0

@@ -36,6 +36,8 @@ def registrar_asiento(
     fecha: date,
     descripcion: str,
     lineas: list[tuple[str, Decimal, Decimal]],
+    *,
+    asiento_revertido_id=None,
 ) -> AsientoContable:
     total_debito = sum((debito for _, debito, _ in lineas), Decimal("0.00"))
     total_credito = sum((credito for _, _, credito in lineas), Decimal("0.00"))
@@ -56,6 +58,7 @@ def registrar_asiento(
         referencia_origen=referencia,
         fecha_contable=fecha,
         descripcion=descripcion,
+        asiento_revertido_id=asiento_revertido_id,
     )
     sesion.add(asiento)
     sesion.flush()

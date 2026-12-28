@@ -2,7 +2,33 @@
 
 Implementación de la prueba técnica de Desarrollador Full Stack IA: PostgreSQL, Flask, SQLAlchemy, cálculos financieros y registro contable de partida doble.
 
-## Preparación del entorno
+## Inicio rápido con Docker
+
+Con Docker iniciado, desde la raíz del repositorio:
+
+```bash
+bash utilidades/preparar_entorno_docker.sh
+docker compose up --build --detach --wait
+curl --fail --silent --show-error http://127.0.0.1:8080/api/v1/disponibilidad
+```
+
+Compose levanta PostgreSQL, aplica las migraciones y arranca la API con Gunicorn.
+El script conserva `.env` si ya existe o crea uno con una contraseña aleatoria.
+Para este recorrido se necesita Docker con Compose v2, Bash y OpenSSL; no hace falta
+instalar Python, uv ni PostgreSQL en el host.
+
+```bash
+docker compose run --rm herramientas python -m utilidades.preparar_demostracion
+docker compose --profile pruebas run --build --rm pruebas
+```
+
+La carga de demostración no crea créditos. Las pruebas usan bases temporales.
+La [guía de Docker](documentacion/docker.md) explica los archivos, puertos, logs,
+persistencia, mantenimiento y detención del entorno.
+
+Los comandos con `uv` que siguen corresponden al desarrollo directo en el host.
+
+## Preparación del entorno de desarrollo
 
 Para verificar las herramientas y tomar la captura inicial:
 
@@ -10,7 +36,7 @@ Para verificar las herramientas y tomar la captura inicial:
 bash utilidades/verificar_entorno.sh
 ```
 
-Requisitos: uv, Docker con Compose, kind, kubectl y draw.io Desktop.
+Para desarrollar directamente en el host: uv y Docker con Compose. draw.io Desktop se usa para editar los diagramas.
 
 ```bash
 uv sync --locked
@@ -39,9 +65,10 @@ uv run python -m utilidades.verificar_base_datos
 
 La base se expone únicamente en `127.0.0.1:55432`. Sus datos se conservan en un volumen de Docker.
 
-`base_datos/001_esquema.sql` es el script de creación entregable. La migración
-`0001_modelo_creditos` ejecuta ese mismo archivo; no se deben aplicar ambos manualmente
-sobre la misma base. Alembic registra qué versiones están instaladas.
+Los scripts SQL entregables son `base_datos/001_esquema.sql` y
+`base_datos/002_reparacion_asientos.sql`, en ese orden. Alembic ejecuta esos archivos
+mediante sus revisiones: se recomienda usar `alembic upgrade head` y no ejecutar
+manualmente los mismos scripts sobre la base migrada. Alembic registra las versiones instaladas.
 
 Para detener la base conservando sus datos:
 
@@ -216,7 +243,33 @@ PostgreSQL de solo lectura. Un resultado con hallazgos o cobertura incompleta te
 con código 2; consultar siempre el detalle. Las
 [respuestas del ejercicio 5](ejercicio5/respuestas.md) explican las siete consultas,
 la revisión de intereses y el procedimiento previsto de conciliación.
-El script de reparación auditada se desarrollará en el siguiente paso.
+## Reparación auditada
+
+Aplicar las migraciones pendientes y comprobar el esquema:
+
+```bash
+uv run alembic upgrade head
+uv run alembic check
+```
+
+Para simular sobre el crédito de la evidencia de demostración:
+
+```bash
+uv run python -m utilidades.reparar_cartera \
+  --actor david-maza \
+  --motivo "Revisión de reparación del ejercicio 5"
+```
+
+La simulación revierte su transacción. El reporte `documentacion/evidencias/24-*`
+contiene las acciones propuestas y una huella. Aplicar exige `--aplicar` y
+`--huella-esperada`, conservando el mismo actor, motivo, corte y decisiones.
+Los duplicados requieren selección explícita respaldada por la pasarela.
+Ver [procedimiento y límites](ejercicio5/respuestas.md#4-script-de-reparación-auditada).
+
+La reparación conserva asientos originales, usa reversiones para los válidos y enlaza
+un sustituto auditado para los registros heredados inválidos. Puede reconstruir las
+aplicaciones de pagos cuando faltan causaciones históricas y recalcular saldo y estado.
+La conciliación diaria descrita en el diseño aún no está programada como un trabajo automático.
 
 ## Respuestas del examen
 
@@ -233,7 +286,7 @@ El script de reparación auditada se desarrollará en el siguiente paso.
 3. Arquitectura AWS teórica y fragmentos de infraestructura como código.
 4. Ejercicios financieros y contables con procedimientos reproducibles.
 5. Consultas de diagnóstico, corrección de datos y conciliación con auditoría.
-6. Demo local con imágenes Docker y despliegue en kind.
+6. Demo local reproducible con Docker Compose, migraciones y pruebas en contenedores.
 
 Los nombres internos y la documentación se escriben en español. Se conservan las rutas, nombres y requisitos de idioma definidos expresamente en el enunciado, incluidos los mensajes de error de la API en inglés.
 
@@ -241,7 +294,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS está documentada con dos diagramas draw.io, fragmento IaC y validación local. Las respuestas financieras y contables incluyen cálculos reproducibles, tabla completa y asientos de ejemplo. El ejercicio 5 incluye diagnóstico SQL y revisión de intereses de solo lectura con pruebas de anomalías. La reparación auditada y la demo Docker/kind se completarán en las partes siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS está documentada con dos diagramas draw.io, fragmento IaC y validación local. Las respuestas financieras y contables incluyen cálculos reproducibles, tabla completa y asientos de ejemplo. El ejercicio 5 incluye diagnóstico SQL y revisión de intereses de solo lectura con pruebas de anomalías. La reparación auditada incluye simulación, reimputación histórica, trazabilidad contable y pruebas. La demo Docker Compose incluye arranque ordenado, migraciones, API y pruebas en contenedores.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).

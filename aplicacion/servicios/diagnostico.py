@@ -5,7 +5,7 @@ from pathlib import Path
 
 from sqlalchemy import func, select, text
 
-from aplicacion.modelos import Credito
+from aplicacion.modelos import AsientoContable, Credito
 from aplicacion.servicios.causacion import proyectar_intereses
 from aplicacion.servicios.errores import ErrorOperacion
 
@@ -79,6 +79,17 @@ def diagnosticar(sesion, fecha_corte: date, maximo_creditos: int = 100) -> dict:
                 text(archivo.read_text()), {"fecha_corte": fecha_corte}
             ).mappings()
             informe["consultas"][archivo.stem] = [dict(fila) for fila in filas]
+        informe["asientos_legados_sustituidos"] = [
+            {"id": str(identificador), "asiento_sustituto_id": str(sustituto)}
+            for identificador, sustituto in sesion.execute(
+                select(AsientoContable.id, AsientoContable.asiento_sustituto_id)
+                .where(
+                    AsientoContable.asiento_sustituto_id.is_not(None),
+                    AsientoContable.fecha_contable <= fecha_corte,
+                )
+                .order_by(AsientoContable.id)
+            )
+        ]
         consulta = select(Credito).where(Credito.fecha_desembolso <= fecha_corte)
         total = sesion.scalar(select(func.count()).select_from(consulta.subquery()))
         creditos = sesion.scalars(consulta.order_by(Credito.id).limit(maximo_creditos)).all()

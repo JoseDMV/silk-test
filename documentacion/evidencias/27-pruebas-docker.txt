@@ -1,0 +1,11 @@
+ Container silk-validacion-base_datos-1  Running
+........................................................................ [ 27%]
+........................................................................ [ 55%]
+........................................................................ [ 83%]
+...........................................                              [100%]
+259 passed in 7.77s
+
+ Container silk-validacion-base_datos-1  Running
+All checks passed!
+ Container silk-validacion-base_datos-1  Running
+68 files already formatted

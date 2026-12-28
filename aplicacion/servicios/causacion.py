@@ -60,6 +60,9 @@ def registrar_interes(
     base,
     tasa,
     certificacion,
+    *,
+    referencia_asiento=None,
+    id_cargo=None,
 ) -> int:
     referencia = f"{concepto}:{cuota.id}:{dia.isoformat()}"
     anterior = existentes.get(referencia)
@@ -80,7 +83,7 @@ def registrar_interes(
         sesion,
         credito.id,
         "causacion",
-        referencia,
+        referencia_asiento or referencia,
         dia,
         "Causación diaria de intereses",
         [
@@ -89,6 +92,7 @@ def registrar_interes(
         ],
     )
     cargo = Cargo(
+        id=id_cargo,
         credito_id=credito.id,
         cuota_id=cuota.id,
         asiento_id=asiento.id,

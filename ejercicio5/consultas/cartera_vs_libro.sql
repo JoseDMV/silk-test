@@ -12,6 +12,7 @@ WITH aplicado AS (
     SELECT a.credito_id, SUM(m.debito - m.credito) AS saldo
     FROM asientos_contables a JOIN movimientos_contables m ON m.asiento_id = a.id
     WHERE a.fecha_contable <= CAST(:fecha_corte AS date) AND a.estado = 'confirmado'
+      AND a.asiento_sustituto_id IS NULL
       AND m.codigo_cuenta IN ('140805', '140810', '140815', '140820', '140825')
     GROUP BY a.credito_id
 )

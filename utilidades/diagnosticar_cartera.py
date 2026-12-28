@@ -19,6 +19,8 @@ def resumir_diagnostico(informe: dict) -> str:
         f"Resultado: {informe['resumen']['estado']}",
         "Hallazgos SQL (filas o grupos, no clientes únicos):",
         *[f"  {nombre}: {len(filas)}" for nombre, filas in informe["consultas"].items()],
+        "Asientos legados conservados con sustituto: "
+        f"{len(informe['asientos_legados_sustituidos'])}",
         f"Créditos con intereses revisados: {intereses['creditos_revisados']}",
         f"Créditos pendientes de revisar: {intereses['creditos_pendientes']}",
         f"Causaciones diarias faltantes: {len(intereses['faltantes'])}",

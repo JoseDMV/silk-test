@@ -6,7 +6,7 @@
 - [Arquitectura de la aplicación](../documentacion/diagramas/arquitectura_aws.png).
 - [Entrega y recuperación](../documentacion/diagramas/operacion_recuperacion.png).
 
-Es una propuesta de producción. No se despliegan recursos AWS para esta prueba; la defensa se preparará con Docker y kind localmente. Los endpoints del ejercicio 2 funcionan localmente. La autenticación, la generación de PDF, el pipeline y la infraestructura de este ejercicio son propuestas, no funcionalidades ya desplegadas.
+Es una propuesta de producción. No se despliegan recursos AWS para esta prueba; la defensa se prepara con Docker Compose localmente. Los endpoints del ejercicio 2 funcionan localmente. La autenticación, la generación de PDF, el pipeline y la infraestructura de este ejercicio son propuestas, no funcionalidades ya desplegadas.
 
 ### Red y recorrido de una solicitud
 
@@ -62,7 +62,7 @@ La separación y los endpoints siguen las [dependencias de red de ECS/Fargate](h
 
 La tarea propone inicialmente 0,5 vCPU y 1 GiB de memoria, dos procesos Gunicorn y dos hilos por proceso. Es un punto de partida que necesita mediciones. El sistema de archivos raíz es de solo lectura y el usuario tiene UID `10001`. Gunicorn usa `/dev/shm` y `--no-control-socket` para evitar escrituras incompatibles con esa restricción.
 
-La imagen todavía debe construirse. Debe contener `wsgi.py`, dependencias instaladas, ese usuario y la CA de RDS en `/etc/ssl/certs/rds-global-bundle.pem`. `PGSSLMODE=verify-full` y `PGSSLROOTCERT` permiten verificar la identidad del servidor. El grupo de parámetros activa `rds.force_ssl` para exigir TLS también desde PostgreSQL. Ver [TLS de PostgreSQL en RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html).
+El Dockerfile local incluye `wsgi.py`, dependencias instaladas, ese usuario y la CA de RDS en `/etc/ssl/certs/rds-global-bundle.pem`. Para usarlo en Fargate todavía se debe construir para la arquitectura de la tarea y publicar la imagen en ECR con su digest. `PGSSLMODE=verify-full` y `PGSSLROOTCERT` permiten verificar la identidad del servidor. El grupo de parámetros activa `rds.force_ssl` para exigir TLS también desde PostgreSQL. Ver [TLS de PostgreSQL en RDS](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/PostgreSQL.Concepts.General.SSL.html).
 
 La extracción de `username` y `password` del secreto requiere Fargate Linux 1.4.0 o posterior. La rotación del secreto no cambia el entorno de tareas existentes: hay que desplegar tareas nuevas y verificar la reconexión. Ver [inyección de secretos en ECS](https://docs.aws.amazon.com/AmazonECS/latest/developerguide/secrets-envvar-secrets-manager.html).
 

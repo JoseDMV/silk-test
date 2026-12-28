@@ -1,0 +1,7 @@
+Reparación de cartera: simulacion
+Crédito: 539acc1c-b915-4764-9170-fddb78287774; corte: 2026-12-28
+Actor: david-maza; motivo: Revisión de reparación del ejercicio 5
+Acciones propuestas o realizadas: 0
+Verificación posterior: sin_diferencias
+Huella inicial: 169a45833407adf58890a3100ddca90f30ef52ee13987aa6d1097a94824bf243
+Se revirtió la transacción de simulación; no se guardaron cambios.

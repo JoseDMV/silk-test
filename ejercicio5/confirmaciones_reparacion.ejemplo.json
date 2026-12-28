@@ -1,0 +1,8 @@
+[
+  {
+    "medio_pago": "PSE",
+    "referencia_pago": "REFERENCIA-FICTICIA-001",
+    "pago_conservar": "00000000-0000-4000-8000-000000000001",
+    "soporte": "Ejemplo ficticio: reemplazar con el identificador verificable del soporte de la pasarela"
+  }
+]

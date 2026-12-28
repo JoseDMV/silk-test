@@ -15,11 +15,9 @@ uv run --locked ruff --version
 uv run --locked alembic --version
 psql --version
 
-printf '\n=== Contenedores y Kubernetes local ===\n'
+printf '\n=== Contenedores locales ===\n'
 docker version --format 'Docker cliente: {{.Client.Version}} | servidor: {{.Server.Version}}'
 docker compose version
-kind version
-kubectl version --client=true
 docker image inspect postgres:17 --format 'PostgreSQL: {{index .RepoDigests 0}}'
 
 printf '\n=== Diagramas ===\n'

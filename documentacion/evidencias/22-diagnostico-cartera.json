@@ -20,6 +20,7 @@
     "diferencias": [],
     "errores_proyeccion": []
   },
+  "asientos_legados_sustituidos": [],
   "resumen": {
     "hallazgos": 0,
     "estado": "sin_hallazgos"

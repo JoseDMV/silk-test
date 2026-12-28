@@ -117,34 +117,154 @@ El contador de hallazgos suma filas o grupos devueltos; no representa clientes �
 un importe financiero agregado. Un crédito puede aparecer en varias comprobaciones.
 Un resultado sin hallazgos tampoco prueba una conciliación externa con banco o pasarela.
 
-## 4. Preparación de la reparación auditada
+## 4. Script de reparación auditada
 
-**El script de reparación del PDF queda para el siguiente paso.** Esta entrega construye
-y prueba primero el diagnóstico; no modifica saldos ni decide qué pago debe conservarse.
-El siguiente procedimiento debe partir de los hallazgos y del soporte de la operación:
+El servicio está en [reparacion.py](../aplicacion/servicios/reparacion.py) y la CLI en
+[reparar_cartera.py](../utilidades/reparar_cartera.py). Procesa un crédito por transacción;
+no realiza una reparación masiva silenciosa.
 
-1. Conservar respaldo y evidencia, definir fecha de corte y obtener el evento confirmado
-   por la pasarela. Una referencia repetida por sí sola no decide cuál registro es válido.
-2. Preparar un plan revisable por crédito. Verificar pagos, aplicaciones, cargos y libro;
-   aislar casos ambiguos en vez de inventar importes o cuentas para cuadrarlos.
-3. Bloquear en el orden de la API, revalidar lo leído y ejecutar cada reparación de forma
-   transaccional e idempotente. Recalcular el capital desde aplicaciones válidas.
-4. Conservar el asiento original. Para un asiento válido que deba cancelarse, emitir su
-   reversión vinculada y el asiento correcto; no editar movimientos confirmados.
-5. Recuperar causaciones usando las fechas reales, certificaciones aplicables y referencias
-   únicas. Si ya hubo pagos posteriores, revisar la aplicación histórica antes de imputar
-   cargos atrasados: crear cargos al final no reproduce necesariamente el resultado correcto.
-6. Registrar actor, motivo, identificadores, valores anteriores y nuevos, y relaciones entre
-   asientos. Repetir el diagnóstico y validar la conciliación después de la reparación.
+### Migración necesaria
 
-Un asiento heredado que ya esté descuadrado requiere tratamiento específico: invertir
-sus líneas también produciría un asiento descuadrado, que este modelo rechaza. No se
-usará una cuenta arbitraria para ocultar el faltante ni se desactivarán las protecciones
-en el script operativo.
+```bash
+uv run alembic upgrade head
+uv run alembic check
+```
+
+La revisión `0002_reparacion_asientos` agrega `asiento_sustituto_id`, una referencia
+opcional al mismo crédito. No agrega tablas ni edita líneas contables existentes.
+El diccionario y el diagrama ER reflejan esa referencia.
+
+Un asiento confirmado válido se conserva y se corrige con **reversión + ajuste**.
+Si el registro heredado ya estaba descuadrado, invertir sus líneas también produciría
+un descuadre. En ese caso se genera un ajuste balanceado desde los hechos de cartera,
+se registra la evidencia en auditoría y se enlaza como sustituto. El original mantiene
+su UUID, fechas, estado y movimientos; únicamente recibe esa referencia de sustitución.
+
+PostgreSQL verifica que el original sea un registro existente e inválido, que no se
+cambien sus demás campos, que el destino sea un ajuste válido del mismo crédito y fecha,
+y que exista evidencia con actor y motivo. Prohíbe cadenas de sustituciones. Los registros
+sustituidos permanecen inmutables y no se admiten sustituciones para evitar la reversión
+de un asiento válido.
+
+El mayor operativo excluye los originales con sustituto para no sumar dos versiones.
+El diagnóstico los presenta aparte como `asientos_legados_sustituidos`, conservando sus
+identificadores y el enlace al ajuste; no los presenta como nuevos asientos descuadrados
+pendientes. Una consulta directa a todas las líneas históricas sin considerar sustituciones
+no representa el mayor vigente.
+
+El downgrade de esta migración se rechaza si existen sustituciones, para no eliminar su
+trazabilidad. La reversión de esquema solo se comprueba sobre bases temporales vacías.
+
+### Simular antes de aplicar
+
+```bash
+uv run python -m utilidades.reparar_cartera \
+  --actor david-maza \
+  --motivo "Revisión de reparación del ejercicio 5"
+```
+
+Sin `--credito`, utiliza el UUID de la evidencia del crédito de demostración. Se puede
+indicar `--credito UUID` y `--fecha-corte YYYY-MM-DD`. La fecha predeterminada es la fecha
+de negocio de Colombia.
+
+La simulación ejecuta el mismo procedimiento y las comprobaciones de la aplicación,
+pero **revierte la transacción al terminar**. Guarda el estado anterior, el resultado
+previsto, las acciones y una huella en `documentacion/evidencias/24-reparacion-simulacion.*`.
+Esta transacción toma bloqueos temporalmente; simular no equivale al diagnóstico de
+solo lectura del apartado 3. Conviene ejecutarla con la misma coordinación operativa
+que la reparación.
+
+Para aplicar un plan revisado:
+
+```bash
+uv run python -m utilidades.reparar_cartera \
+  --actor david-maza \
+  --motivo "Revisión de reparación del ejercicio 5" \
+  --aplicar \
+  --huella-esperada "HUELLA_OBTENIDA_EN_LA_SIMULACION"
+```
+
+La huella incluye estado de datos, certificaciones, catálogo, corte, actor, motivo y
+selecciones de duplicados. Cambiar cualquiera de ellos obliga a simular de nuevo.
+No es una firma ni una aprobación externa: permite verificar que se aplica el mismo
+plan revisado sobre los mismos datos. La CLI no imprime credenciales de conexión.
+La aplicación guarda `24-reparacion-aplicacion.*` y confirma la transacción únicamente
+si pasan las verificaciones y las restricciones diferidas.
+
+### Pagos duplicados y soporte externo
+
+Si hay duplicados idénticos, se necesita `--confirmaciones archivo.json` tanto al simular
+como al aplicar. El [ejemplo de formato](confirmaciones_reparacion.ejemplo.json) contiene
+datos ficticios y no es un soporte válido para una operación real.
+
+La selección indica canal, referencia, UUID a conservar e identificador del soporte.
+El operador debe comprobar el soporte con la pasarela: la herramienta no contacta PSE.
+No se elige automáticamente el registro más antiguo. Si cambian montos o fechas, o la
+referencia afecta otro crédito, se detiene para una revisión conjunta.
+
+Los registros descartados se copian a la auditoría, incluidas sus aplicaciones y la
+relación con el pago conservado. Sus asientos se cancelan mediante reversión; las filas
+redundantes de pagos se retiran del auxiliar operativo. Los asientos y la evidencia
+original permanecen. La reconstrucción excluye los pagos retirados.
+
+El esquema actual ya impide esos duplicados mediante `UNIQUE`. El script no desactiva
+triggers ni elimina restricciones. Un origen heredado sin esa protección requiere una
+ventana de mantenimiento y restablecer la unicidad global antes de reabrir escrituras;
+no se instala una restricción global desde una reparación individual de un crédito.
+
+### Secuencia de reparación
+
+1. Tomar los bloqueos de referencia y después de cliente/crédito, como la API. Releer los
+   pagos y rechazar cambios concurrentes. Capturar hechos y calcular la huella.
+2. Validar el soporte de los duplicados y decidir qué eventos permanecen.
+3. Si faltan intereses, difieren sus importes o las aplicaciones son inconsistentes,
+   reconstruir el historial cronológico: retirar aplicaciones, cancelar las causaciones
+   previas, causar lo debido hasta cada pago y reaplicar ese pago con la prioridad vigente.
+4. Reutilizar el UUID de un cargo cuando conserva la misma referencia de cuota, concepto
+   y fecha. Las generaciones contables reciben referencias nuevas por lote. Las causaciones
+   anteriores quedan conservadas junto con sus reversiones y los valores anteriores en auditoría.
+5. Regenerar asientos desde desembolso, cargos y aplicaciones. Un asiento correcto se
+   reutiliza; un asiento válido con cuentas erradas se revierte y reemplaza. Un asiento
+   legado inválido se conserva con su sustituto verificado.
+6. Completar la causación hasta el corte, incluidos fines de semana y festivos. Recalcular
+   capital y estado desde los cargos pendientes, sin confiar en el saldo guardado.
+7. Ejecutar las consultas de diagnóstico para el crédito y comparar nuevamente intereses.
+   Forzar las restricciones diferidas antes de confirmar.
+8. Guardar auditoría con actor, motivo, lote, fuentes, identificadores y valores anteriores
+   y finales. Ante un error se revierte todo el lote, no solo la última operación.
+
+`reparar_credito` coordina la transacción; `Reparador.reconstruir` recupera el historial;
+`normalizar_asiento` decide entre conservar, revertir o sustituir. Las fórmulas de interés,
+la imputación y la generación de asientos reutilizan los servicios del sistema.
+La ruta ordinaria de pagos sigue rechazando históricos incompletos: solo esta operación
+supervisada puede reconstruirlos de forma conjunta.
+
+Ejemplo comprobado en pruebas: un pago heredado de 100 aplicado enteramente a capital
+deja un saldo de 900 sobre un crédito de 1000. Si antes de ese pago faltaban 1,61 de
+interés, la reconstrucción aplica 1,61 a interés y 98,39 a capital; el saldo correcto pasa
+a **901,61**, manteniendo el mismo pago de 100. Agregar solamente el interés al final no
+reproduciría esa aplicación correcta.
+
+### Alcance y límites
+
+El procedimiento se limita al modelo de la prueba: hasta quinientos pagos por crédito
+y un historial de hasta 3660 días. No admite cortar antes del desembolso, de pagos o
+cargos existentes, ni reconstruir créditos castigados sin su procedimiento específico.
+Faltas de certificación, referencias conflictivas y orígenes contables ambiguos detienen
+la operación. No se fabrican tasas ni se usan cuentas de ajuste arbitrarias.
+
+Los asientos de recuperación conservan la fecha económica original y la auditoría registra
+cuándo se hicieron. Esta política permite resolver el escenario del examen; no implementa
+cierres contables, autorizaciones de reapertura ni reportes regulatorios reexpresados.
+Para operar sobre períodos cerrados se requiere ese flujo adicional antes de usarlo.
+
+Una segunda ejecución sobre un crédito ya corregido no agrega nuevas reversiones ni
+causaciones. Tampoco reemplaza las respuestas originales de idempotencia guardadas por
+la API: son evidencia de aquella solicitud, no un extracto actualizado.
 
 ## 5. Conciliación automática diaria propuesta
 
-La ejecución de diagnóstico es manual en esta etapa. La automatización prevista es:
+La reparación y el diagnóstico se ejecutan manualmente. La automatización prevista es:
 
 1. **Todos los días:** definir un corte de negocio, completar la causación diaria y esperar
    su confirmación; no usar un cron limitado a lunes–viernes.
@@ -178,3 +298,9 @@ Solo las pruebas que simulan registros heredados alteran temporalmente una restr
 o un trigger, después de verificar el nombre de esa base desechable. Restauran las
 protecciones correspondientes; la base temporal se elimina al terminar. El servicio de
 diagnóstico y su CLI no contienen esas operaciones.
+
+[prueba_reparacion.py](../pruebas/integracion/prueba_reparacion.py) comprueba simulación
+sin persistencia, huellas obsoletas, soporte de duplicados, reimputación histórica,
+recuperación de mora, sustituciones controladas, inmutabilidad del original,
+reintentos y rollback ante un fallo tardío. Las alteraciones usadas para fabricar datos
+heredados inválidos se limitan a la base temporal de pruebas.

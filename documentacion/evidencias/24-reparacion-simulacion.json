@@ -1,0 +1,1120 @@
+{
+  "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+  "fecha_corte": "2026-12-28",
+  "modo": "simulacion",
+  "huella_inicial": "169a45833407adf58890a3100ddca90f30ef52ee13987aa6d1097a94824bf243",
+  "acciones": [],
+  "estado_anterior": {
+    "aplicaciones": [
+      {
+        "cargo_id": "80e6548c-b5df-493c-868d-363838ba41a6",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "importe_aplicado": "1000000.00",
+        "pago_id": "640b157a-312e-4170-9c5f-5c8bb4d4d245"
+      }
+    ],
+    "asientos": [
+      {
+        "asiento_revertido_id": null,
+        "asiento_sustituto_id": null,
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "descripcion": "Desembolso de crédito de consumo",
+        "estado": "confirmado",
+        "fecha_contable": "2026-12-28",
+        "id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "movimientos": [
+          {
+            "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+            "codigo_cuenta": "140805",
+            "credito": "0.00",
+            "debito": "20000000.00",
+            "descripcion": "Desembolso de crédito de consumo",
+            "id": "aa9fe30f-4771-47dd-b602-b28c80c642ea"
+          },
+          {
+            "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+            "codigo_cuenta": "111505",
+            "credito": "20000000.00",
+            "debito": "0.00",
+            "descripcion": "Desembolso de crédito de consumo",
+            "id": "abf558be-921d-4f69-b0de-f570e4829ec6"
+          }
+        ],
+        "referencia_origen": "desembolso:539acc1c-b915-4764-9170-fddb78287774",
+        "tipo_evento": "desembolso"
+      },
+      {
+        "asiento_revertido_id": null,
+        "asiento_sustituto_id": null,
+        "creado_en": "2026-12-28 06:38:50.705523+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "descripcion": "Recaudo de crédito de consumo",
+        "estado": "confirmado",
+        "fecha_contable": "2026-12-28",
+        "id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+        "movimientos": [
+          {
+            "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+            "codigo_cuenta": "111505",
+            "credito": "0.00",
+            "debito": "1000000.00",
+            "descripcion": "Recaudo de crédito de consumo",
+            "id": "b0c8acfc-7bbe-43ee-88ef-eda19501d831"
+          },
+          {
+            "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+            "codigo_cuenta": "140805",
+            "credito": "1000000.00",
+            "debito": "0.00",
+            "descripcion": "Recaudo de crédito de consumo",
+            "id": "ec23cc9b-ab14-42b5-85b0-71a64bca323e"
+          }
+        ],
+        "referencia_origen": "PSE:DEMO-PSE-001",
+        "tipo_evento": "recaudo"
+      }
+    ],
+    "cargos": [
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-01-28",
+        "id": "80e6548c-b5df-493c-868d-363838ba41a6",
+        "importe": "1491191.93",
+        "referencia_origen": "capital:2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "2ff3ec63-8e48-4933-8726-615f2eab2500",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-12-28",
+        "id": "7fd12b7e-a159-43d6-b9f4-8bb807f3daac",
+        "importe": "1854109.78",
+        "referencia_origen": "capital:2ff3ec63-8e48-4933-8726-615f2eab2500"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-04-28",
+        "id": "f79a9c72-0336-4b45-86bb-17ca15197539",
+        "importe": "1582464.81",
+        "referencia_origen": "capital:4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "62bfe633-32f8-458e-bda2-2a7037666510",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-05-28",
+        "id": "70bfc5cf-9b65-45d0-a2ef-c08386cd4fb1",
+        "importe": "1614114.10",
+        "referencia_origen": "capital:62bfe633-32f8-458e-bda2-2a7037666510"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "74896479-c7c1-41d9-a940-755c34352220",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-08-28",
+        "id": "e73cf584-5476-4f23-bbcb-1e81552d43d7",
+        "importe": "1712910.80",
+        "referencia_origen": "capital:74896479-c7c1-41d9-a940-755c34352220"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "92e89df8-6c36-4a09-92a0-a8e6b9d13b68",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-06-28",
+        "id": "6ab6563f-70a0-488a-9d55-b91269507cd0",
+        "importe": "1646396.38",
+        "referencia_origen": "capital:92e89df8-6c36-4a09-92a0-a8e6b9d13b68"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "a1bdad19-b9a3-48b7-b49e-b23f77becbf0",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-07-28",
+        "id": "38643a6a-dfec-4c3e-b017-f6c17d6953d7",
+        "importe": "1679324.31",
+        "referencia_origen": "capital:a1bdad19-b9a3-48b7-b49e-b23f77becbf0"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "b1ad8e30-d5bc-496b-9656-0e1a51237603",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-09-28",
+        "id": "17662cb8-2c2e-47fc-bf8e-3712d923e392",
+        "importe": "1747169.01",
+        "referencia_origen": "capital:b1ad8e30-d5bc-496b-9656-0e1a51237603"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "b996a146-ae70-4657-8673-97e2a34b31ed",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-10-28",
+        "id": "7d870123-8afa-4928-993f-843e4d3b1051",
+        "importe": "1782112.39",
+        "referencia_origen": "capital:b996a146-ae70-4657-8673-97e2a34b31ed"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "dd4704cc-aba7-4ac4-98c0-6446cab32513",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-03-28",
+        "id": "c79c2b25-3460-4be8-bf41-4f7c535d6115",
+        "importe": "1551436.08",
+        "referencia_origen": "capital:dd4704cc-aba7-4ac4-98c0-6446cab32513"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "e5499c60-3435-4df0-9ef3-fdf0760dbd6a",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-02-28",
+        "id": "f5f70b81-e228-46ed-bc5a-3bdb0052d306",
+        "importe": "1521015.77",
+        "referencia_origen": "capital:e5499c60-3435-4df0-9ef3-fdf0760dbd6a"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "eac1636d-a22d-4a06-89c2-7ba7f99cc34d",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-11-28",
+        "id": "49b97ca1-b6f7-442c-8292-23f2a5eb6ad0",
+        "importe": "1817754.64",
+        "referencia_origen": "capital:eac1636d-a22d-4a06-89c2-7ba7f99cc34d"
+      }
+    ],
+    "certificaciones": [
+      {
+        "creado_en": "2026-12-28 06:00:25.306973+00:00",
+        "fuente": "https://www.superfinanciera.gov.co/publicaciones/10116342/superfinanciera-certifica-el-interes-bancario-corriente/",
+        "id": "f064acc5-4f94-4991-abfc-5a18cd065294",
+        "modalidad_credito": "consumo_ordinario",
+        "referencia_certificacion": "Resolución SFC 1908 de 2026",
+        "tasa_efectiva_anual": "0.292700000000",
+        "vigente_desde": "2026-12-01",
+        "vigente_hasta": "2026-12-31"
+      }
+    ],
+    "credito": {
+      "actualizado_en": "2026-12-28 06:38:50.705523+00:00",
+      "cliente_id": "11111111-1111-4111-8111-111111111111",
+      "creado_en": "2026-12-28 06:07:07.422258+00:00",
+      "estado": "al_dia",
+      "fecha_aprobacion": "2026-12-28",
+      "fecha_desembolso": "2026-12-28",
+      "fecha_solicitud": "2026-12-28",
+      "gastos_evaluados": "5000000.00",
+      "id": "539acc1c-b915-4764-9170-fddb78287774",
+      "ingresos_evaluados": "20000000.00",
+      "limite_endeudamiento": "0.350000000000",
+      "modalidad_pago": "cuota_fija",
+      "monto_aprobado": "20000000.00",
+      "monto_solicitado": "20000000.00",
+      "otras_cuotas_evaluadas": "0.00",
+      "plazo_meses": 12,
+      "riesgo_evaluado": "A",
+      "saldo_capital": "19000000.00",
+      "scoring_evaluado": 750,
+      "tasa_efectiva_anual": "0.268241794563",
+      "tasa_original": "0.240000000000",
+      "tasa_usura_id": "f064acc5-4f94-4991-abfc-5a18cd065294",
+      "tipo_tasa": "NMV"
+    },
+    "cuentas": [
+      {
+        "codigo": "110505",
+        "naturaleza": "debito",
+        "nombre": "EFECTIVO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "111505",
+        "naturaleza": "debito",
+        "nombre": "BANCOS NACIONALES",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140805",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140810",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140815",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140820",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140825",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160520",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160522",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160524",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160526",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160528",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163705",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163710",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163715",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163720",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163725",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "253705",
+        "naturaleza": "credito",
+        "nombre": "POR PRIMAS RECAUDADAS",
+        "permite_movimiento": true,
+        "tipo_cuenta": "pasivo"
+      },
+      {
+        "codigo": "410204",
+        "naturaleza": "credito",
+        "nombre": "CRÉDITOS DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "ingreso"
+      },
+      {
+        "codigo": "410238",
+        "naturaleza": "credito",
+        "nombre": "MORATORIOS CARTERA DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "ingreso"
+      }
+    ],
+    "cuotas": [
+      {
+        "abono_capital": "1491191.93",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-01-28",
+        "id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+        "interes_corriente": "400000.00",
+        "numero": 1,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "18508808.07",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1521015.77",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-02-28",
+        "id": "e5499c60-3435-4df0-9ef3-fdf0760dbd6a",
+        "interes_corriente": "370176.16",
+        "numero": 2,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "16987792.30",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1551436.08",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-03-28",
+        "id": "dd4704cc-aba7-4ac4-98c0-6446cab32513",
+        "interes_corriente": "339755.85",
+        "numero": 3,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "15436356.22",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1582464.81",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-04-28",
+        "id": "4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce",
+        "interes_corriente": "308727.12",
+        "numero": 4,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "13853891.41",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1614114.10",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-05-28",
+        "id": "62bfe633-32f8-458e-bda2-2a7037666510",
+        "interes_corriente": "277077.83",
+        "numero": 5,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "12239777.31",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1646396.38",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-06-28",
+        "id": "92e89df8-6c36-4a09-92a0-a8e6b9d13b68",
+        "interes_corriente": "244795.55",
+        "numero": 6,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "10593380.93",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1679324.31",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-07-28",
+        "id": "a1bdad19-b9a3-48b7-b49e-b23f77becbf0",
+        "interes_corriente": "211867.62",
+        "numero": 7,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "8914056.62",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1712910.80",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-08-28",
+        "id": "74896479-c7c1-41d9-a940-755c34352220",
+        "interes_corriente": "178281.13",
+        "numero": 8,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "7201145.82",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1747169.01",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-09-28",
+        "id": "b1ad8e30-d5bc-496b-9656-0e1a51237603",
+        "interes_corriente": "144022.92",
+        "numero": 9,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "5453976.81",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1782112.39",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-10-28",
+        "id": "b996a146-ae70-4657-8673-97e2a34b31ed",
+        "interes_corriente": "109079.54",
+        "numero": 10,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "3671864.42",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1817754.64",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-11-28",
+        "id": "eac1636d-a22d-4a06-89c2-7ba7f99cc34d",
+        "interes_corriente": "73437.29",
+        "numero": 11,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "1854109.78",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1854109.78",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-12-28",
+        "id": "2ff3ec63-8e48-4933-8726-615f2eab2500",
+        "interes_corriente": "37082.20",
+        "numero": 12,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "0.00",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.98"
+      }
+    ],
+    "pagos": [
+      {
+        "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_pago": "2026-12-28",
+        "huella_solicitud": "076420fdc63f68474ae3aef6862c2df1a9ce89439a671ac9f4cd3c15a0b7bfdf",
+        "id": "640b157a-312e-4170-9c5f-5c8bb4d4d245",
+        "medio_pago": "PSE",
+        "monto": "1000000.00",
+        "referencia_pago": "DEMO-PSE-001",
+        "registrado_en": "2026-12-28 06:38:50.705523+00:00"
+      }
+    ]
+  },
+  "estado_final": {
+    "aplicaciones": [
+      {
+        "cargo_id": "80e6548c-b5df-493c-868d-363838ba41a6",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "importe_aplicado": "1000000.00",
+        "pago_id": "640b157a-312e-4170-9c5f-5c8bb4d4d245"
+      }
+    ],
+    "asientos": [
+      {
+        "asiento_revertido_id": null,
+        "asiento_sustituto_id": null,
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "descripcion": "Desembolso de crédito de consumo",
+        "estado": "confirmado",
+        "fecha_contable": "2026-12-28",
+        "id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "movimientos": [
+          {
+            "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+            "codigo_cuenta": "140805",
+            "credito": "0.00",
+            "debito": "20000000.00",
+            "descripcion": "Desembolso de crédito de consumo",
+            "id": "aa9fe30f-4771-47dd-b602-b28c80c642ea"
+          },
+          {
+            "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+            "codigo_cuenta": "111505",
+            "credito": "20000000.00",
+            "debito": "0.00",
+            "descripcion": "Desembolso de crédito de consumo",
+            "id": "abf558be-921d-4f69-b0de-f570e4829ec6"
+          }
+        ],
+        "referencia_origen": "desembolso:539acc1c-b915-4764-9170-fddb78287774",
+        "tipo_evento": "desembolso"
+      },
+      {
+        "asiento_revertido_id": null,
+        "asiento_sustituto_id": null,
+        "creado_en": "2026-12-28 06:38:50.705523+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "descripcion": "Recaudo de crédito de consumo",
+        "estado": "confirmado",
+        "fecha_contable": "2026-12-28",
+        "id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+        "movimientos": [
+          {
+            "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+            "codigo_cuenta": "111505",
+            "credito": "0.00",
+            "debito": "1000000.00",
+            "descripcion": "Recaudo de crédito de consumo",
+            "id": "b0c8acfc-7bbe-43ee-88ef-eda19501d831"
+          },
+          {
+            "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+            "codigo_cuenta": "140805",
+            "credito": "1000000.00",
+            "debito": "0.00",
+            "descripcion": "Recaudo de crédito de consumo",
+            "id": "ec23cc9b-ab14-42b5-85b0-71a64bca323e"
+          }
+        ],
+        "referencia_origen": "PSE:DEMO-PSE-001",
+        "tipo_evento": "recaudo"
+      }
+    ],
+    "cargos": [
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-01-28",
+        "id": "80e6548c-b5df-493c-868d-363838ba41a6",
+        "importe": "1491191.93",
+        "referencia_origen": "capital:2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "2ff3ec63-8e48-4933-8726-615f2eab2500",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-12-28",
+        "id": "7fd12b7e-a159-43d6-b9f4-8bb807f3daac",
+        "importe": "1854109.78",
+        "referencia_origen": "capital:2ff3ec63-8e48-4933-8726-615f2eab2500"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-04-28",
+        "id": "f79a9c72-0336-4b45-86bb-17ca15197539",
+        "importe": "1582464.81",
+        "referencia_origen": "capital:4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "62bfe633-32f8-458e-bda2-2a7037666510",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-05-28",
+        "id": "70bfc5cf-9b65-45d0-a2ef-c08386cd4fb1",
+        "importe": "1614114.10",
+        "referencia_origen": "capital:62bfe633-32f8-458e-bda2-2a7037666510"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "74896479-c7c1-41d9-a940-755c34352220",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-08-28",
+        "id": "e73cf584-5476-4f23-bbcb-1e81552d43d7",
+        "importe": "1712910.80",
+        "referencia_origen": "capital:74896479-c7c1-41d9-a940-755c34352220"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "92e89df8-6c36-4a09-92a0-a8e6b9d13b68",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-06-28",
+        "id": "6ab6563f-70a0-488a-9d55-b91269507cd0",
+        "importe": "1646396.38",
+        "referencia_origen": "capital:92e89df8-6c36-4a09-92a0-a8e6b9d13b68"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "a1bdad19-b9a3-48b7-b49e-b23f77becbf0",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-07-28",
+        "id": "38643a6a-dfec-4c3e-b017-f6c17d6953d7",
+        "importe": "1679324.31",
+        "referencia_origen": "capital:a1bdad19-b9a3-48b7-b49e-b23f77becbf0"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "b1ad8e30-d5bc-496b-9656-0e1a51237603",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-09-28",
+        "id": "17662cb8-2c2e-47fc-bf8e-3712d923e392",
+        "importe": "1747169.01",
+        "referencia_origen": "capital:b1ad8e30-d5bc-496b-9656-0e1a51237603"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "b996a146-ae70-4657-8673-97e2a34b31ed",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-10-28",
+        "id": "7d870123-8afa-4928-993f-843e4d3b1051",
+        "importe": "1782112.39",
+        "referencia_origen": "capital:b996a146-ae70-4657-8673-97e2a34b31ed"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "dd4704cc-aba7-4ac4-98c0-6446cab32513",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-03-28",
+        "id": "c79c2b25-3460-4be8-bf41-4f7c535d6115",
+        "importe": "1551436.08",
+        "referencia_origen": "capital:dd4704cc-aba7-4ac4-98c0-6446cab32513"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "e5499c60-3435-4df0-9ef3-fdf0760dbd6a",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-02-28",
+        "id": "f5f70b81-e228-46ed-bc5a-3bdb0052d306",
+        "importe": "1521015.77",
+        "referencia_origen": "capital:e5499c60-3435-4df0-9ef3-fdf0760dbd6a"
+      },
+      {
+        "asiento_id": "64b8fd7c-139c-486f-a276-872b1ed433be",
+        "concepto": "capital",
+        "creado_en": "2026-12-28 06:07:07.422258+00:00",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "cuota_id": "eac1636d-a22d-4a06-89c2-7ba7f99cc34d",
+        "fecha_causacion": "2026-12-28",
+        "fecha_exigibilidad": "2027-11-28",
+        "id": "49b97ca1-b6f7-442c-8292-23f2a5eb6ad0",
+        "importe": "1817754.64",
+        "referencia_origen": "capital:eac1636d-a22d-4a06-89c2-7ba7f99cc34d"
+      }
+    ],
+    "certificaciones": [
+      {
+        "creado_en": "2026-12-28 06:00:25.306973+00:00",
+        "fuente": "https://www.superfinanciera.gov.co/publicaciones/10116342/superfinanciera-certifica-el-interes-bancario-corriente/",
+        "id": "f064acc5-4f94-4991-abfc-5a18cd065294",
+        "modalidad_credito": "consumo_ordinario",
+        "referencia_certificacion": "Resolución SFC 1908 de 2026",
+        "tasa_efectiva_anual": "0.292700000000",
+        "vigente_desde": "2026-12-01",
+        "vigente_hasta": "2026-12-31"
+      }
+    ],
+    "credito": {
+      "actualizado_en": "2026-12-28 06:38:50.705523+00:00",
+      "cliente_id": "11111111-1111-4111-8111-111111111111",
+      "creado_en": "2026-12-28 06:07:07.422258+00:00",
+      "estado": "al_dia",
+      "fecha_aprobacion": "2026-12-28",
+      "fecha_desembolso": "2026-12-28",
+      "fecha_solicitud": "2026-12-28",
+      "gastos_evaluados": "5000000.00",
+      "id": "539acc1c-b915-4764-9170-fddb78287774",
+      "ingresos_evaluados": "20000000.00",
+      "limite_endeudamiento": "0.350000000000",
+      "modalidad_pago": "cuota_fija",
+      "monto_aprobado": "20000000.00",
+      "monto_solicitado": "20000000.00",
+      "otras_cuotas_evaluadas": "0.00",
+      "plazo_meses": 12,
+      "riesgo_evaluado": "A",
+      "saldo_capital": "19000000.00",
+      "scoring_evaluado": 750,
+      "tasa_efectiva_anual": "0.268241794563",
+      "tasa_original": "0.240000000000",
+      "tasa_usura_id": "f064acc5-4f94-4991-abfc-5a18cd065294",
+      "tipo_tasa": "NMV"
+    },
+    "cuentas": [
+      {
+        "codigo": "110505",
+        "naturaleza": "debito",
+        "nombre": "EFECTIVO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "111505",
+        "naturaleza": "debito",
+        "nombre": "BANCOS NACIONALES",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140805",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140810",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140815",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140820",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "140825",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160520",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160522",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160524",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160526",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "160528",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD, CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163705",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA A RIESGO NORMAL",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163710",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA B RIESGO ACEPTABLE",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163715",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA C RIESGO APRECIABLE",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163720",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "163725",
+        "naturaleza": "debito",
+        "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD",
+        "permite_movimiento": true,
+        "tipo_cuenta": "activo"
+      },
+      {
+        "codigo": "253705",
+        "naturaleza": "credito",
+        "nombre": "POR PRIMAS RECAUDADAS",
+        "permite_movimiento": true,
+        "tipo_cuenta": "pasivo"
+      },
+      {
+        "codigo": "410204",
+        "naturaleza": "credito",
+        "nombre": "CRÉDITOS DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "ingreso"
+      },
+      {
+        "codigo": "410238",
+        "naturaleza": "credito",
+        "nombre": "MORATORIOS CARTERA DE CONSUMO",
+        "permite_movimiento": true,
+        "tipo_cuenta": "ingreso"
+      }
+    ],
+    "cuotas": [
+      {
+        "abono_capital": "1491191.93",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-01-28",
+        "id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+        "interes_corriente": "400000.00",
+        "numero": 1,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "18508808.07",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1521015.77",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-02-28",
+        "id": "e5499c60-3435-4df0-9ef3-fdf0760dbd6a",
+        "interes_corriente": "370176.16",
+        "numero": 2,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "16987792.30",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1551436.08",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-03-28",
+        "id": "dd4704cc-aba7-4ac4-98c0-6446cab32513",
+        "interes_corriente": "339755.85",
+        "numero": 3,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "15436356.22",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1582464.81",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-04-28",
+        "id": "4c8addc1-6a3d-4f00-a38c-a3e216f6c5ce",
+        "interes_corriente": "308727.12",
+        "numero": 4,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "13853891.41",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1614114.10",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-05-28",
+        "id": "62bfe633-32f8-458e-bda2-2a7037666510",
+        "interes_corriente": "277077.83",
+        "numero": 5,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "12239777.31",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1646396.38",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-06-28",
+        "id": "92e89df8-6c36-4a09-92a0-a8e6b9d13b68",
+        "interes_corriente": "244795.55",
+        "numero": 6,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "10593380.93",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1679324.31",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-07-28",
+        "id": "a1bdad19-b9a3-48b7-b49e-b23f77becbf0",
+        "interes_corriente": "211867.62",
+        "numero": 7,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "8914056.62",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1712910.80",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-08-28",
+        "id": "74896479-c7c1-41d9-a940-755c34352220",
+        "interes_corriente": "178281.13",
+        "numero": 8,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "7201145.82",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1747169.01",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-09-28",
+        "id": "b1ad8e30-d5bc-496b-9656-0e1a51237603",
+        "interes_corriente": "144022.92",
+        "numero": 9,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "5453976.81",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1782112.39",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-10-28",
+        "id": "b996a146-ae70-4657-8673-97e2a34b31ed",
+        "interes_corriente": "109079.54",
+        "numero": 10,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "3671864.42",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1817754.64",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-11-28",
+        "id": "eac1636d-a22d-4a06-89c2-7ba7f99cc34d",
+        "interes_corriente": "73437.29",
+        "numero": 11,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "1854109.78",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.93"
+      },
+      {
+        "abono_capital": "1854109.78",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_vencimiento": "2027-12-28",
+        "id": "2ff3ec63-8e48-4933-8726-615f2eab2500",
+        "interes_corriente": "37082.20",
+        "numero": 12,
+        "otros_conceptos": "0.00",
+        "saldo_capital_proyectado": "0.00",
+        "seguro_vida": "0.00",
+        "valor_total": "1891191.98"
+      }
+    ],
+    "pagos": [
+      {
+        "asiento_id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+        "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+        "fecha_pago": "2026-12-28",
+        "huella_solicitud": "076420fdc63f68474ae3aef6862c2df1a9ce89439a671ac9f4cd3c15a0b7bfdf",
+        "id": "640b157a-312e-4170-9c5f-5c8bb4d4d245",
+        "medio_pago": "PSE",
+        "monto": "1000000.00",
+        "referencia_pago": "DEMO-PSE-001",
+        "registrado_en": "2026-12-28 06:38:50.705523+00:00"
+      }
+    ]
+  },
+  "verificacion": "sin_diferencias"
+}

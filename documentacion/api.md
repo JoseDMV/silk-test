@@ -11,7 +11,7 @@ uv run flask --app 'aplicacion:crear_aplicacion()' run --host 127.0.0.1 --port 8
 Este servidor es para desarrollo. Para ejecutar la misma aplicación mediante Gunicorn:
 
 ```bash
-uv run gunicorn --bind 127.0.0.1:8000 --workers 2 wsgi:aplicacion
+uv run gunicorn --bind 127.0.0.1:8000 --no-control-socket --workers 2 wsgi:aplicacion
 ```
 
 Usar uno de los dos comandos, no ambos en el mismo puerto. Detener con `Ctrl+C`.
@@ -323,3 +323,9 @@ el extracto usa una transacción de lectura consistente.
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)
 y la [configuración de Flask-SQLAlchemy](https://flask-sqlalchemy.palletsprojects.com/en/stable/config/).
+
+## Ejecución mediante Docker
+
+La [guía de Docker](docker.md) levanta esta misma API con Gunicorn y aplica migraciones
+antes de iniciar los procesos. En el host se accede por `http://127.0.0.1:8080`;
+las rutas, cuerpos JSON, validaciones y códigos de respuesta son los mismos.
