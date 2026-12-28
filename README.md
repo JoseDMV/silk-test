@@ -187,6 +187,22 @@ La utilidad guarda los resultados en `documentacion/evidencias/19-*` y no llama 
 La autenticación, generación de PDF y entrega continua descritas en el diseño requieren
 implementación antes de usar el servicio en producción.
 
+## Finanzas y contabilidad
+
+El [ejercicio 4](ejercicio4/respuestas.md) responde las seis preguntas teóricas y desarrolla
+el crédito de 20 millones COP, 24 % NMV y doce meses.
+
+```bash
+uv run python -m utilidades.generar_informe_financiero
+```
+
+El comando reutiliza el simulador y las fórmulas de mora sin registrar operaciones en PostgreSQL.
+Genera [tabla y asientos](ejercicio4/calculos.md), el
+[CSV de amortización](ejercicio4/tabla_amortizacion.csv) y las evidencias `20-*`.
+El límite de 27,62 % EA corresponde exclusivamente al supuesto del enunciado.
+La explicación de provisiones describe el modelo y su trazabilidad; no implementa un motor
+regulatorio completo.
+
 ## Respuestas del examen
 
 - [Ejercicio 1: modelo de datos](ejercicio1/respuestas.md).
@@ -210,7 +226,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS está documentada con dos diagramas draw.io, fragmento IaC y validación local. Las respuestas financieras restantes, la reparación y conciliación, y la demo Docker/kind se completarán en las partes siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS está documentada con dos diagramas draw.io, fragmento IaC y validación local. Las respuestas financieras y contables incluyen cálculos reproducibles, tabla completa y asientos de ejemplo. La reparación y conciliación del ejercicio 5 y la demo Docker/kind se completarán en las partes siguientes.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).

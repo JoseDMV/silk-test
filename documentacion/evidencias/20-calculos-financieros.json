@@ -1,0 +1,418 @@
+{
+  "supuestos": {
+    "caso_teorico": "10 millones; se asumen la tasa, plazo y fechas del caso práctico.",
+    "categoria_contable": "Categoría contable A, sin seguros ni otros cargos.",
+    "pagos": "Primera cuota oportuna; para mora, cuotas 1 a 5 pagadas oportunamente.",
+    "limite": "27.62 % EA supuesto por el PDF, no certificación real de marzo de 2026.",
+    "base_mora": "Capital de la cuota 6; interés simple con mes comercial de 30 días."
+  },
+  "casos": {
+    "teorico": {
+      "plan": {
+        "resumen": {
+          "monto": "10000000.00",
+          "tasa_original": "0.240000000000",
+          "tipo_tasa": "NMV",
+          "tasa_mensual": "0.020000000000",
+          "tasa_efectiva_anual": "0.268241794563",
+          "plazo_meses": 12,
+          "modalidad_pago": "cuota_fija",
+          "fecha_desembolso": "2026-03-01",
+          "cuota_regular": "945595.97"
+        },
+        "cuotas": [
+          {
+            "numero_cuota": 1,
+            "fecha_vencimiento": "2026-04-01",
+            "abono_capital": "745595.97",
+            "interes_corriente": "200000.00",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "9254404.03"
+          },
+          {
+            "numero_cuota": 2,
+            "fecha_vencimiento": "2026-05-01",
+            "abono_capital": "760507.89",
+            "interes_corriente": "185088.08",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "8493896.14"
+          },
+          {
+            "numero_cuota": 3,
+            "fecha_vencimiento": "2026-06-01",
+            "abono_capital": "775718.05",
+            "interes_corriente": "169877.92",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "7718178.09"
+          },
+          {
+            "numero_cuota": 4,
+            "fecha_vencimiento": "2026-07-01",
+            "abono_capital": "791232.41",
+            "interes_corriente": "154363.56",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "6926945.68"
+          },
+          {
+            "numero_cuota": 5,
+            "fecha_vencimiento": "2026-08-01",
+            "abono_capital": "807057.06",
+            "interes_corriente": "138538.91",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "6119888.62"
+          },
+          {
+            "numero_cuota": 6,
+            "fecha_vencimiento": "2026-09-01",
+            "abono_capital": "823198.20",
+            "interes_corriente": "122397.77",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "5296690.42"
+          },
+          {
+            "numero_cuota": 7,
+            "fecha_vencimiento": "2026-10-01",
+            "abono_capital": "839662.16",
+            "interes_corriente": "105933.81",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "4457028.26"
+          },
+          {
+            "numero_cuota": 8,
+            "fecha_vencimiento": "2026-11-01",
+            "abono_capital": "856455.40",
+            "interes_corriente": "89140.57",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "3600572.86"
+          },
+          {
+            "numero_cuota": 9,
+            "fecha_vencimiento": "2026-12-01",
+            "abono_capital": "873584.51",
+            "interes_corriente": "72011.46",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "2726988.35"
+          },
+          {
+            "numero_cuota": 10,
+            "fecha_vencimiento": "2027-01-01",
+            "abono_capital": "891056.20",
+            "interes_corriente": "54539.77",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "1835932.15"
+          },
+          {
+            "numero_cuota": 11,
+            "fecha_vencimiento": "2027-02-01",
+            "abono_capital": "908877.33",
+            "interes_corriente": "36718.64",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.97",
+            "saldo_capital": "927054.82"
+          },
+          {
+            "numero_cuota": 12,
+            "fecha_vencimiento": "2027-03-01",
+            "abono_capital": "927054.82",
+            "interes_corriente": "18541.10",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "945595.92",
+            "saldo_capital": "0.00"
+          }
+        ],
+        "totales": {
+          "capital": "10000000.00",
+          "intereses": "1347151.59",
+          "seguros": "0.00",
+          "otros_conceptos": "0.00",
+          "total_pagar": "11347151.59"
+        }
+      },
+      "asientos": [
+        {
+          "evento": "Desembolso",
+          "fecha": "2026-03-01",
+          "movimientos": [
+            {
+              "cuenta": "140805",
+              "debito": "10000000.00",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "111505",
+              "debito": "0.00",
+              "credito": "10000000.00"
+            }
+          ]
+        },
+        {
+          "evento": "Causación del primer mes",
+          "fecha": "2026-04-01",
+          "movimientos": [
+            {
+              "cuenta": "160520",
+              "debito": "200000.00",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "410204",
+              "debito": "0.00",
+              "credito": "200000.00"
+            }
+          ]
+        },
+        {
+          "evento": "Recaudo de la primera cuota",
+          "fecha": "2026-04-01",
+          "movimientos": [
+            {
+              "cuenta": "111505",
+              "debito": "945595.97",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "160520",
+              "debito": "0.00",
+              "credito": "200000.00"
+            },
+            {
+              "cuenta": "140805",
+              "debito": "0.00",
+              "credito": "745595.97"
+            }
+          ]
+        }
+      ]
+    },
+    "practico": {
+      "plan": {
+        "resumen": {
+          "monto": "20000000.00",
+          "tasa_original": "0.240000000000",
+          "tipo_tasa": "NMV",
+          "tasa_mensual": "0.020000000000",
+          "tasa_efectiva_anual": "0.268241794563",
+          "plazo_meses": 12,
+          "modalidad_pago": "cuota_fija",
+          "fecha_desembolso": "2026-03-01",
+          "cuota_regular": "1891191.93"
+        },
+        "cuotas": [
+          {
+            "numero_cuota": 1,
+            "fecha_vencimiento": "2026-04-01",
+            "abono_capital": "1491191.93",
+            "interes_corriente": "400000.00",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "18508808.07"
+          },
+          {
+            "numero_cuota": 2,
+            "fecha_vencimiento": "2026-05-01",
+            "abono_capital": "1521015.77",
+            "interes_corriente": "370176.16",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "16987792.30"
+          },
+          {
+            "numero_cuota": 3,
+            "fecha_vencimiento": "2026-06-01",
+            "abono_capital": "1551436.08",
+            "interes_corriente": "339755.85",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "15436356.22"
+          },
+          {
+            "numero_cuota": 4,
+            "fecha_vencimiento": "2026-07-01",
+            "abono_capital": "1582464.81",
+            "interes_corriente": "308727.12",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "13853891.41"
+          },
+          {
+            "numero_cuota": 5,
+            "fecha_vencimiento": "2026-08-01",
+            "abono_capital": "1614114.10",
+            "interes_corriente": "277077.83",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "12239777.31"
+          },
+          {
+            "numero_cuota": 6,
+            "fecha_vencimiento": "2026-09-01",
+            "abono_capital": "1646396.38",
+            "interes_corriente": "244795.55",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "10593380.93"
+          },
+          {
+            "numero_cuota": 7,
+            "fecha_vencimiento": "2026-10-01",
+            "abono_capital": "1679324.31",
+            "interes_corriente": "211867.62",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "8914056.62"
+          },
+          {
+            "numero_cuota": 8,
+            "fecha_vencimiento": "2026-11-01",
+            "abono_capital": "1712910.80",
+            "interes_corriente": "178281.13",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "7201145.82"
+          },
+          {
+            "numero_cuota": 9,
+            "fecha_vencimiento": "2026-12-01",
+            "abono_capital": "1747169.01",
+            "interes_corriente": "144022.92",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "5453976.81"
+          },
+          {
+            "numero_cuota": 10,
+            "fecha_vencimiento": "2027-01-01",
+            "abono_capital": "1782112.39",
+            "interes_corriente": "109079.54",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "3671864.42"
+          },
+          {
+            "numero_cuota": 11,
+            "fecha_vencimiento": "2027-02-01",
+            "abono_capital": "1817754.64",
+            "interes_corriente": "73437.29",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.93",
+            "saldo_capital": "1854109.78"
+          },
+          {
+            "numero_cuota": 12,
+            "fecha_vencimiento": "2027-03-01",
+            "abono_capital": "1854109.78",
+            "interes_corriente": "37082.20",
+            "seguro_vida": "0.00",
+            "otros_conceptos": "0.00",
+            "valor_total": "1891191.98",
+            "saldo_capital": "0.00"
+          }
+        ],
+        "totales": {
+          "capital": "20000000.00",
+          "intereses": "2694303.21",
+          "seguros": "0.00",
+          "otros_conceptos": "0.00",
+          "total_pagar": "22694303.21"
+        }
+      },
+      "asientos": [
+        {
+          "evento": "Desembolso",
+          "fecha": "2026-03-01",
+          "movimientos": [
+            {
+              "cuenta": "140805",
+              "debito": "20000000.00",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "111505",
+              "debito": "0.00",
+              "credito": "20000000.00"
+            }
+          ]
+        },
+        {
+          "evento": "Causación del primer mes",
+          "fecha": "2026-04-01",
+          "movimientos": [
+            {
+              "cuenta": "160520",
+              "debito": "400000.00",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "410204",
+              "debito": "0.00",
+              "credito": "400000.00"
+            }
+          ]
+        },
+        {
+          "evento": "Recaudo de la primera cuota",
+          "fecha": "2026-04-01",
+          "movimientos": [
+            {
+              "cuenta": "111505",
+              "debito": "1891191.93",
+              "credito": "0.00"
+            },
+            {
+              "cuenta": "160520",
+              "debito": "0.00",
+              "credito": "400000.00"
+            },
+            {
+              "cuenta": "140805",
+              "debito": "0.00",
+              "credito": "1491191.93"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "mora_cuota_seis": {
+    "vencimiento": "2026-09-01",
+    "fecha_pago": "2026-09-16",
+    "dias_atraso": 15,
+    "capital_vencido": "1646396.38",
+    "limite_efectivo_anual": "0.2762",
+    "tasa_mensual_aplicada": "0.0205318463252605190673507613563098204786039825286",
+    "importe": "16901.78"
+  }
+}

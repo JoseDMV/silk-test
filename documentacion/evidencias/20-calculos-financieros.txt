@@ -1,0 +1,10 @@
+Ejercicio 4: cálculos financieros y asientos de ejemplo
+Capital: 20.000.000,00 COP; 24 % NMV; 12 meses; desembolso 2026-03-01.
+Cuota regular: 1.891.191,93 COP.
+Total intereses: 2.694.303,21 COP.
+Total a pagar: 22.694.303,21 COP.
+24 % NMV equivale a 26,8241794563 % EA < 27,62 % EA supuesto por el PDF.
+Mora cuota 6, 15 días: 16.901,78 COP.
+Saldo final: 0,00 COP; seis asientos de ejemplo con partida doble.
+Tabla y asientos: ejercicio4/calculos.md; tabla exportable: ejercicio4/tabla_amortizacion.csv.
+No se modificó la base de datos ni se crearon operaciones financieras.
