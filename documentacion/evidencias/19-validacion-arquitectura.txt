@@ -1,0 +1,6 @@
+cfn-lint 1.64.0
+cfn-guard 3.4.0
+cfn-lint: 0 observaciones.
+Guard: 8 reglas aprobadas.
+draw.io: dos páginas con identificadores y conexiones válidos.
+Validación local; no se crearon recursos ni se llamó a una cuenta AWS.

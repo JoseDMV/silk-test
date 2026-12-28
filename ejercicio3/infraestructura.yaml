@@ -1,0 +1,387 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Description: >-
+  Fragmento teorico de la API de creditos: tarea Fargate, PostgreSQL Multi-AZ
+  y acceso por grupos de seguridad. Requiere una red y credenciales de aplicacion
+  previamente preparadas; no define un despliegue completo.
+Metadata:
+  com.aws.cloudformation.Context:
+    ref:
+      - at: ejercicio3/respuestas.md
+        has: Red, permisos, dependencias y limites del fragmento.
+    must:
+      - Aplicacion y base de datos en subredes privadas de dos zonas distintas.
+      - El servicio ECS, el ALB con ACM y los endpoints se completan fuera del fragmento.
+      - La imagen debe incluir la CA de RDS y un usuario de sistema sin privilegios.
+Parameters:
+  VpcId:
+    Type: AWS::EC2::VPC::Id
+    Description: VPC existente con DNS habilitado.
+  SubredBaseDatosA:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subred aislada de base de datos en la primera zona.
+  SubredBaseDatosB:
+    Type: AWS::EC2::Subnet::Id
+    Description: Subred aislada de base de datos en otra zona.
+  CidrClientes:
+    Type: String
+    Description: CIDR autorizado para el ALB; no se admite acceso universal.
+    AllowedPattern: '^(?:[0-9]{1,3}\.){3}[0-9]{1,3}/(?:[89]|[12][0-9]|3[0-2])$'
+  GrupoEndpoints:
+    Type: AWS::EC2::SecurityGroup::Id
+    Description: Grupo existente de los endpoints ECR, Logs y Secrets Manager.
+  ListaPrefijosS3:
+    Type: String
+    AllowedPattern: '^pl-[a-f0-9]+$'
+    Description: Lista administrada de prefijos S3 de la region.
+  ArnRepositorioEcr:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:ecr:[a-z0-9-]+:[0-9]{12}:repository/.+$'
+    Description: Repositorio que contiene la imagen de la API.
+  ImagenApi:
+    Type: String
+    AllowedPattern: '^[0-9]{12}\.dkr\.ecr\.[a-z0-9-]+\.amazonaws\.com/[^@\s]+@sha256:[a-f0-9]{64}$'
+    Description: URI ECR inmutable con digest; debe corresponder al repositorio autorizado.
+  ArnSecretoAplicacion:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:secretsmanager:[a-z0-9-]+:[0-9]{12}:secret:.+$'
+    Description: Secreto con username y password de un rol PostgreSQL de aplicacion, no del administrador.
+  ArnClaveSecreto:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/.+$'
+    Description: Clave KMS del secreto de aplicacion; su politica debe autorizar el rol de ejecucion.
+  ArnClaveDatos:
+    Type: String
+    AllowedPattern: '^arn:aws[a-z-]*:kms:[a-z0-9-]+:[0-9]{12}:key/.+$'
+    Description: Clave KMS para el almacenamiento y backups de RDS.
+Resources:
+  GrupoBalanceador:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: HTTPS desde el CIDR autorizado; salida solo a la API.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 443
+          ToPort: 443
+          CidrIp: !Ref CidrClientes
+      # La regla de loopback evita conservar la salida universal predeterminada.
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 1
+          ToPort: 1
+          CidrIp: 127.0.0.1/32
+  GrupoAplicacion:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Gunicorn solo acepta conexiones del balanceador.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 8000
+          ToPort: 8000
+          SourceSecurityGroupId: !Ref GrupoBalanceador
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 1
+          ToPort: 1
+          CidrIp: 127.0.0.1/32
+  GrupoBaseDatos:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: PostgreSQL solo acepta conexiones de la aplicacion.
+      VpcId: !Ref VpcId
+      SecurityGroupIngress:
+        - IpProtocol: tcp
+          FromPort: 5432
+          ToPort: 5432
+          SourceSecurityGroupId: !Ref GrupoAplicacion
+      SecurityGroupEgress:
+        - IpProtocol: tcp
+          FromPort: 1
+          ToPort: 1
+          CidrIp: 127.0.0.1/32
+  SalidaBalanceador:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref GrupoBalanceador
+      IpProtocol: tcp
+      FromPort: 8000
+      ToPort: 8000
+      DestinationSecurityGroupId: !Ref GrupoAplicacion
+  SalidaAplicacionBaseDatos:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref GrupoAplicacion
+      IpProtocol: tcp
+      FromPort: 5432
+      ToPort: 5432
+      DestinationSecurityGroupId: !Ref GrupoBaseDatos
+  SalidaAplicacionEndpoints:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref GrupoAplicacion
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      DestinationSecurityGroupId: !Ref GrupoEndpoints
+  SalidaAplicacionS3:
+    Type: AWS::EC2::SecurityGroupEgress
+    Properties:
+      GroupId: !Ref GrupoAplicacion
+      IpProtocol: tcp
+      FromPort: 443
+      ToPort: 443
+      DestinationPrefixListId: !Ref ListaPrefijosS3
+  SubredesBaseDatos:
+    Type: AWS::RDS::DBSubnetGroup
+    Properties:
+      DBSubnetGroupDescription: Subredes privadas de dos zonas para PostgreSQL.
+      SubnetIds:
+        - !Ref SubredBaseDatosA
+        - !Ref SubredBaseDatosB
+  ParametrosBaseDatos:
+    Type: AWS::RDS::DBParameterGroup
+    Properties:
+      Description: PostgreSQL 17 requiere transporte TLS.
+      Family: postgres17
+      Parameters:
+        rds.force_ssl: '1'
+  BaseDatos:
+    Type: AWS::RDS::DBInstance
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      Engine: postgres
+      EngineVersion: '17'
+      DBInstanceClass: db.t4g.medium
+      DBName: creditos
+      MasterUsername: administrador
+      ManageMasterUserPassword: true
+      AllocatedStorage: '20'
+      MaxAllocatedStorage: 100
+      StorageType: gp3
+      StorageEncrypted: true
+      KmsKeyId: !Ref ArnClaveDatos
+      MultiAZ: true
+      PubliclyAccessible: false
+      DBSubnetGroupName: !Ref SubredesBaseDatos
+      DBParameterGroupName: !Ref ParametrosBaseDatos
+      VPCSecurityGroups:
+        - !Ref GrupoBaseDatos
+      BackupRetentionPeriod: 35
+      CopyTagsToSnapshot: true
+      DeleteAutomatedBackups: false
+      DeletionProtection: true
+      AutoMinorVersionUpgrade: true
+      PreferredBackupWindow: '05:00-05:30'
+      PreferredMaintenanceWindow: 'sun:06:00-sun:06:30'
+      EnableCloudwatchLogsExports:
+        - postgresql
+        - upgrade
+  Extractos:
+    Type: AWS::S3::Bucket
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      PublicAccessBlockConfiguration:
+        BlockPublicAcls: true
+        BlockPublicPolicy: true
+        IgnorePublicAcls: true
+        RestrictPublicBuckets: true
+      BucketEncryption:
+        ServerSideEncryptionConfiguration:
+          - ServerSideEncryptionByDefault:
+              SSEAlgorithm: AES256
+      VersioningConfiguration:
+        Status: Enabled
+      OwnershipControls:
+        Rules:
+          - ObjectOwnership: BucketOwnerEnforced
+  PoliticaExtractos:
+    Type: AWS::S3::BucketPolicy
+    Properties:
+      Bucket: !Ref Extractos
+      PolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Sid: DenegarSinTLS
+            Effect: Deny
+            Principal: '*'
+            Action: s3:*
+            Resource:
+              - !GetAtt Extractos.Arn
+              - !Sub '${Extractos.Arn}/*'
+            Condition:
+              Bool:
+                aws:SecureTransport: 'false'
+  Registros:
+    Type: AWS::Logs::LogGroup
+    DeletionPolicy: Retain
+    UpdateReplacePolicy: Retain
+    Properties:
+      LogGroupName: !Sub '/ecs/${AWS::StackName}/creditos'
+      RetentionInDays: 90
+  RolEjecucion:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: iniciar-contenedor
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action: ecr:GetAuthorizationToken
+                Resource: '*'
+              - Effect: Allow
+                Action:
+                  - ecr:BatchCheckLayerAvailability
+                  - ecr:GetDownloadUrlForLayer
+                  - ecr:BatchGetImage
+                Resource: !Ref ArnRepositorioEcr
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt Registros.Arn
+              - Effect: Allow
+                Action: secretsmanager:GetSecretValue
+                Resource: !Ref ArnSecretoAplicacion
+              - Effect: Allow
+                Action: kms:Decrypt
+                Resource: !Ref ArnClaveSecreto
+                Condition:
+                  StringEquals:
+                    kms:ViaService: !Sub 'secretsmanager.${AWS::Region}.amazonaws.com'
+  RolAplicacion:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: ecs-tasks.amazonaws.com
+            Action: sts:AssumeRole
+            Condition:
+              StringEquals:
+                aws:SourceAccount: !Ref AWS::AccountId
+              ArnLike:
+                aws:SourceArn: !Sub 'arn:${AWS::Partition}:ecs:${AWS::Region}:${AWS::AccountId}:*'
+      Policies:
+        - PolicyName: operar-extractos
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - s3:PutObject
+                  - s3:GetObject
+                Resource: !Sub '${Extractos.Arn}/extractos/*'
+  TareaApi:
+    Type: AWS::ECS::TaskDefinition
+    Properties:
+      Family: !Sub '${AWS::StackName}-api'
+      RequiresCompatibilities:
+        - FARGATE
+      NetworkMode: awsvpc
+      Cpu: '512'
+      Memory: '1024'
+      RuntimePlatform:
+        CpuArchitecture: X86_64
+        OperatingSystemFamily: LINUX
+      ExecutionRoleArn: !GetAtt RolEjecucion.Arn
+      TaskRoleArn: !GetAtt RolAplicacion.Arn
+      ContainerDefinitions:
+        - Name: api-creditos
+          Image: !Ref ImagenApi
+          Essential: true
+          User: '10001:10001'
+          ReadonlyRootFilesystem: true
+          StopTimeout: 60
+          PortMappings:
+            - ContainerPort: 8000
+              Protocol: tcp
+          Command:
+            - gunicorn
+            - --bind
+            - 0.0.0.0:8000
+            - --no-control-socket
+            - --workers
+            - '2'
+            - --threads
+            - '2'
+            - --worker-tmp-dir
+            - /dev/shm
+            - --timeout
+            - '30'
+            - --graceful-timeout
+            - '30'
+            - wsgi:aplicacion
+          Environment:
+            - Name: POSTGRES_HOST
+              Value: !GetAtt BaseDatos.Endpoint.Address
+            - Name: POSTGRES_PORT
+              Value: '5432'
+            - Name: POSTGRES_DB
+              Value: creditos
+            - Name: PGSSLMODE
+              Value: verify-full
+            - Name: PGSSLROOTCERT
+              Value: /etc/ssl/certs/rds-global-bundle.pem
+            - Name: PYTHONDONTWRITEBYTECODE
+              Value: '1'
+            - Name: PYTHONUNBUFFERED
+              Value: '1'
+            - Name: LIMITE_ENDEUDAMIENTO
+              Value: '0.35'
+            - Name: BUCKET_EXTRACTOS
+              Value: !Ref Extractos
+          Secrets:
+            - Name: POSTGRES_USER
+              ValueFrom: !Sub '${ArnSecretoAplicacion}:username::'
+            - Name: POSTGRES_PASSWORD
+              ValueFrom: !Sub '${ArnSecretoAplicacion}:password::'
+          HealthCheck:
+            Command:
+              - CMD-SHELL
+              - >-
+                python -c "from urllib.request import urlopen;
+                urlopen('http://127.0.0.1:8000/api/v1/salud', timeout=2)"
+            Interval: 30
+            Timeout: 5
+            Retries: 3
+            StartPeriod: 20
+          LogConfiguration:
+            LogDriver: awslogs
+            Options:
+              awslogs-group: !Ref Registros
+              awslogs-region: !Ref AWS::Region
+              awslogs-stream-prefix: api
+Outputs:
+  DefinicionTarea:
+    Description: Definicion que utilizaria el servicio ECS en las subredes privadas de aplicacion.
+    Value: !Ref TareaApi
+  GrupoEntradaHttps:
+    Description: Grupo para el ALB con listener HTTPS y certificado ACM.
+    Value: !Ref GrupoBalanceador
+  GrupoTareas:
+    Description: Grupo para tareas sin IP publica.
+    Value: !Ref GrupoAplicacion
+  ServidorPostgres:
+    Description: Endpoint privado; las credenciales no se exportan.
+    Value: !GetAtt BaseDatos.Endpoint.Address
+  BucketReportes:
+    Description: Destino privado de los reportes PDF propuestos.
+    Value: !Ref Extractos

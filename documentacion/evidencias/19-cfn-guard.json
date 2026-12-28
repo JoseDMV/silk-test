@@ -1,0 +1,19 @@
+[
+  {
+    "name": "/Users/davidmaza/work/personal/pruebaSilk/ejercicio3/infraestructura.yaml",
+    "metadata": {},
+    "status": "PASS",
+    "not_compliant": [],
+    "not_applicable": [],
+    "compliant": [
+      "base_privada_y_cifrada",
+      "bucket_privado",
+      "ingreso_api_restringido",
+      "ingreso_bd_restringido",
+      "recursos_requeridos",
+      "retencion_datos",
+      "salidas_restringidas",
+      "tarea_sin_claves_en_claro"
+    ]
+  }
+]

@@ -1,0 +1,7 @@
+Control negativo local sobre una copia temporal, no sobre el entregable.
+Se introdujeron tres fallas ficticias: RDS público, bloqueo público S3 desactivado y contraseña en Environment.
+Guard rechazó las tres reglas correspondientes:
+base_privada_y_cifrada
+bucket_privado
+tarea_sin_claves_en_claro
+La plantilla entregada permanece sin esas alteraciones.

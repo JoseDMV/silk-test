@@ -1,0 +1,92 @@
+let bases = Resources.*[ Type == 'AWS::RDS::DBInstance' ]
+let cubos = Resources.*[ Type == 'AWS::S3::Bucket' ]
+let tareas = Resources.*[ Type == 'AWS::ECS::TaskDefinition' ]
+let grupos = Resources.*[ Type == 'AWS::EC2::SecurityGroup' ]
+let salidas = Resources.*[ Type == 'AWS::EC2::SecurityGroupEgress' ]
+
+rule recursos_requeridos {
+    %bases !empty
+    %cubos !empty
+    %tareas !empty
+}
+
+rule base_privada_y_cifrada when %bases !empty {
+    %bases.Properties {
+        PubliclyAccessible == false
+        StorageEncrypted == true
+        MultiAZ == true
+        BackupRetentionPeriod >= 1
+        BackupRetentionPeriod <= 35
+        DeletionProtection == true
+    }
+}
+
+rule retencion_datos when %bases !empty %cubos !empty {
+    %bases {
+        DeletionPolicy == 'Retain'
+        UpdateReplacePolicy == 'Retain'
+    }
+    %cubos {
+        DeletionPolicy == 'Retain'
+        UpdateReplacePolicy == 'Retain'
+    }
+}
+
+rule bucket_privado when %cubos !empty {
+    %cubos.Properties {
+        PublicAccessBlockConfiguration {
+            BlockPublicAcls == true
+            BlockPublicPolicy == true
+            IgnorePublicAcls == true
+            RestrictPublicBuckets == true
+        }
+        VersioningConfiguration.Status == 'Enabled'
+        BucketEncryption.ServerSideEncryptionConfiguration[*].ServerSideEncryptionByDefault.SSEAlgorithm IN ['AES256', 'aws:kms']
+    }
+}
+
+rule tarea_sin_claves_en_claro when %tareas !empty {
+    %tareas.Properties {
+        NetworkMode == 'awsvpc'
+        RequiresCompatibilities[*] == 'FARGATE'
+        ContainerDefinitions[*] {
+            ReadonlyRootFilesystem == true
+            Environment[*].Name != 'POSTGRES_PASSWORD'
+            some Secrets[*].Name == 'POSTGRES_PASSWORD'
+        }
+    }
+}
+
+rule ingreso_api_restringido {
+    Resources.GrupoAplicacion.Properties.SecurityGroupIngress[*] {
+        IpProtocol == 'tcp'
+        FromPort == 8000
+        ToPort == 8000
+        SourceSecurityGroupId.Ref == 'GrupoBalanceador'
+        CidrIp !exists
+        CidrIpv6 !exists
+    }
+}
+
+rule ingreso_bd_restringido {
+    Resources.GrupoBaseDatos.Properties.SecurityGroupIngress[*] {
+        IpProtocol == 'tcp'
+        FromPort == 5432
+        ToPort == 5432
+        SourceSecurityGroupId.Ref == 'GrupoAplicacion'
+        CidrIp !exists
+        CidrIpv6 !exists
+    }
+}
+
+rule salidas_restringidas when %grupos !empty %salidas !empty {
+    %grupos.Properties.SecurityGroupEgress[*] {
+        CidrIp != '0.0.0.0/0'
+        CidrIpv6 !exists
+    }
+    %salidas.Properties {
+        IpProtocol == 'tcp'
+        CidrIp !exists
+        CidrIpv6 !exists
+    }
+}

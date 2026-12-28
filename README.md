@@ -164,6 +164,29 @@ uv run python -m utilidades.generar_diccionario
 La base local utiliza el usuario de desarrollo de la imagen PostgreSQL. Una instalación de
 producción requiere separar los permisos de migración y los de operación de la API.
 
+## Arquitectura AWS
+
+El [ejercicio 3](ejercicio3/respuestas.md) incluye el diseño de producción, las
+respuestas de operación y un fragmento CloudFormation. No despliega recursos AWS.
+
+- [Diagrama editable en draw.io](documentacion/diagramas/arquitectura_aws.drawio), con dos páginas.
+- [Arquitectura de producción](documentacion/diagramas/arquitectura_aws.png).
+- [Entrega continua y recuperación](documentacion/diagramas/operacion_recuperacion.png).
+- [Fragmento CloudFormation](ejercicio3/infraestructura.yaml).
+- [Reglas locales de seguridad](ejercicio3/reglas.guard).
+
+Para validar el fragmento y el XML del diagrama:
+
+```bash
+uv tool install 'cfn-lint==1.64.0'
+brew install cloudformation-guard
+uv run python -m utilidades.verificar_arquitectura
+```
+
+La utilidad guarda los resultados en `documentacion/evidencias/19-*` y no llama a AWS.
+La autenticación, generación de PDF y entrega continua descritas en el diseño requieren
+implementación antes de usar el servicio en producción.
+
 ## Respuestas del examen
 
 - [Ejercicio 1: modelo de datos](ejercicio1/respuestas.md).
@@ -187,7 +210,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS, las respuestas financieras restantes y la reparación y conciliación se completarán en las partes siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos idempotentes incluyen causación, imputación y contabilidad. El extracto actual e histórico está disponible mediante una consulta de lectura consistente. La arquitectura AWS está documentada con dos diagramas draw.io, fragmento IaC y validación local. Las respuestas financieras restantes, la reparación y conciliación, y la demo Docker/kind se completarán en las partes siguientes.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).
