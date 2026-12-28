@@ -118,7 +118,8 @@ las restricciones estén completos: esos cambios necesitan revisión manual y pr
 
 Las pruebas también cubren importes exactos, relaciones de pagos existentes y persistencia
 JSON de auditoría y provisiones. Los ejemplos contables de las pruebas utilizan cuentas
-sintéticas; este paso todavía no carga un catálogo PUC ni una certificación de usura.
+sintéticas. El catálogo financiero y la certificación documentados para la demo se cargan
+explícitamente con `utilidades.preparar_demostracion`, no al importar los modelos.
 
 Fuentes: [mapeo declarativo de SQLAlchemy](https://docs.sqlalchemy.org/en/20/orm/declarative_tables.html),
 [tipos PostgreSQL](https://docs.sqlalchemy.org/en/20/dialects/postgresql.html)

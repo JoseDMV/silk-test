@@ -13,6 +13,8 @@ x-entorno-api: &entorno-api
   POSTGRES_HOST: base_datos
   POSTGRES_PORT: "5432"
   LIMITE_ENDEUDAMIENTO: ${LIMITE_ENDEUDAMIENTO:-0.35}
+  MODO_DEMOSTRACION: "${MODO_DEMOSTRACION:-false}"
+  FECHA_DEMOSTRACION: "${FECHA_DEMOSTRACION:-}"
 
 x-contenedor-api: &contenedor-api
   <<: *imagen-api

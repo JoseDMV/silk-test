@@ -17,7 +17,7 @@ siendo necesaria para construir la aplicación.
 y tipos definidos. No es un modelo ORM ni representa una fila guardada.
 
 La ruta es corta porque solo coordina. Las reglas de entrada y las matemáticas están
-separadas para poder probarlas y reutilizarlas al crear un crédito en el siguiente paso.
+separadas para probarlas y reutilizarlas desde el servicio de creación de créditos.
 `ErrorSimulacion` representa una combinación de datos que no puede producir un plan válido;
 la ruta lo convierte a un error HTTP 422 con el formato central de la aplicación.
 

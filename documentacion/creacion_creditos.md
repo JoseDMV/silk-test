@@ -149,4 +149,4 @@ exigida por el examen corresponde a los pagos y ya se encuentra implementada en 
 Guardar el UUID devuelto para consultar y pagar ese crédito después.
 
 El actor de auditoría se identifica como `api` en la demo. La autenticación y la asociación
-con una identidad real se describirán en las consideraciones de producción de la Parte 3.
+con una identidad real se describen en las consideraciones de producción de la Parte 3.

@@ -21,5 +21,7 @@ POSTGRES_HOST=127.0.0.1
 POSTGRES_PORT=55432
 API_PORT=8080
 LIMITE_ENDEUDAMIENTO=0.35
+MODO_DEMOSTRACION=false
+FECHA_DEMOSTRACION=
 EOF
 printf 'Se creó .env con una contraseña aleatoria. El archivo está excluido de Git.\n'

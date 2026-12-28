@@ -5,6 +5,70 @@ No se necesita instalar Python, uv ni PostgreSQL en la computadora para este rec
 Se requiere Docker con Compose v2, Bash y OpenSSL; en macOS se puede utilizar Docker Desktop.
 OpenSSL se usa únicamente para generar la contraseña local si no existe `.env`.
 
+## Demo reproducible para evaluación
+
+La demo usa explícitamente `2026-12-28` como fecha de negocio, aunque la fecha real sea
+enero de 2027. Así se puede evaluar con la certificación histórica incluida sin inventar
+una tasa de enero. No representa operaciones actuales ni una certificación prorrogada.
+
+```bash
+bash utilidades/preparar_entorno_docker.sh
+bash utilidades/demostracion_docker.sh up --build --detach --wait
+bash utilidades/demostracion_docker.sh run --rm herramientas python -m utilidades.preparar_demostracion
+curl --fail --silent --show-error http://127.0.0.1:8082/api/v1/salud
+```
+
+```json
+{"estado":"activo","modo_demostracion":true,"fecha_negocio":"2026-12-28"}
+```
+
+- `compose.demo.yaml` activa el modo solo para la API y las herramientas.
+- `demostracion_docker.sh` usa el proyecto `silk-demo`, la API en `127.0.0.1:8082` y
+  PostgreSQL en `127.0.0.1:55434`; su volumen queda separado del proyecto normal `silk`.
+- La fecha se configura al arrancar; el cliente no puede modificarla desde el JSON.
+- Las respuestas incluyen `X-Modo-Demostracion: true` y `X-Fecha-Negocio: 2026-12-28`.
+  Los logs también identifican las solicitudes de demostración.
+- Las fechas contables usan la fecha de negocio; los timestamps de registro y auditoría
+  conservan la fecha real. La demo trabaja con información ficticia en su base propia.
+
+Para el resto de los comandos de esta guía, sustituir `docker compose` por
+`bash utilidades/demostracion_docker.sh` y el puerto de la API por `8082`.
+La instalación normal descrita después continúa en `8080` y utiliza la fecha real.
+
+Ejemplo de simulación:
+
+```bash
+curl --fail --silent --show-error \
+  --header 'Content-Type: application/json' \
+  --data-binary @ejemplos/simulacion_cuota_fija.json \
+  http://127.0.0.1:8082/api/v1/loans/simulate
+```
+
+La creación utiliza la fecha fija si se omite `fecha_desembolso`. Los pagos nuevos y el
+extracto sin corte usan la misma fecha. Un reintento de pago conserva la respuesta
+original, igual que en el modo normal. El simulador puede seguir usando la fecha que
+especifique su entrada, porque no registra operaciones; si se omite, usa la fecha de negocio.
+
+```bash
+bash utilidades/demostracion_docker.sh --profile pruebas run --build --rm pruebas
+bash utilidades/demostracion_docker.sh stop
+```
+
+Para usar otros puertos locales, definir `API_PORT_DEMO` y `POSTGRES_PORT_DEMO` al ejecutar
+el script. No cambiar la fecha de esta demo sobre un volumen con operaciones anteriores;
+los ensayos con otro período requieren su entorno y certificación correspondientes.
+
+### Modo normal y validación
+
+`MODO_DEMOSTRACION=false` es el valor predeterminado. En este modo se usa hoy en
+`America/Bogota` y se exige una certificación para cada fecha aplicable. El error por
+certificación ausente no activa el modo demo ni utiliza la última tasa conocida.
+
+Activar `MODO_DEMOSTRACION=true` exige `FECHA_DEMOSTRACION=YYYY-MM-DD` válida.
+Configurar una fecha fija sin activar el modo, o una fecha inválida, impide arrancar
+la aplicación. Para operación real y la propuesta Fargate, mantener el modo desactivado
+y cargar las certificaciones oficiales por sus períodos efectivos.
+
 ## Inicio desde un repositorio recién descargado
 
 Desde la raíz del proyecto, con Docker iniciado:
@@ -58,7 +122,8 @@ El simulador puede probarse sin cargar datos:
 
 ```bash
 curl --fail --silent --show-error \
-  --json @ejemplos/simulacion_cuota_fija.json \
+  --header 'Content-Type: application/json' \
+  --data-binary @ejemplos/simulacion_cuota_fija.json \
   http://127.0.0.1:8080/api/v1/loans/simulate
 ```
 

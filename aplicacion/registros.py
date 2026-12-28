@@ -7,7 +7,16 @@ from uuid import uuid4
 
 from flask import Flask, g, request
 
-CAMPOS_REGISTRO = ("id_solicitud", "metodo", "ruta", "estado_http", "duracion_ms", "tipo_error")
+CAMPOS_REGISTRO = (
+    "id_solicitud",
+    "metodo",
+    "ruta",
+    "estado_http",
+    "duracion_ms",
+    "tipo_error",
+    "modo_demostracion",
+    "fecha_negocio",
+)
 
 
 class FormatoJSON(logging.Formatter):
@@ -39,9 +48,16 @@ def configurar_registros(aplicacion: Flask) -> None:
     @aplicacion.after_request
     def registrar_solicitud(respuesta):
         respuesta.headers["X-Request-ID"] = g.id_solicitud
+        contexto = {}
+        if aplicacion.config["MODO_DEMOSTRACION"]:
+            contexto = {
+                "modo_demostracion": True,
+                "fecha_negocio": aplicacion.config["FECHA_DEMOSTRACION"].isoformat(),
+            }
         aplicacion.logger.info(
             "solicitud_http",
             extra={
+                **contexto,
                 "id_solicitud": g.id_solicitud,
                 "metodo": request.method,
                 "ruta": str(request.url_rule) if request.url_rule else "ruta_desconocida",

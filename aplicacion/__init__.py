@@ -6,6 +6,7 @@ from flask import Flask
 
 from aplicacion.errores import registrar_errores
 from aplicacion.extensiones import base_datos
+from aplicacion.fechas import configurar_reloj, fecha_negocio
 from aplicacion.json_decimal import ProveedorJSONDecimal
 from aplicacion.modelos import configurar_modelos
 from aplicacion.politicas import validar_limite_endeudamiento
@@ -30,6 +31,7 @@ def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
     )
     if configuracion is not None:
         aplicacion.config.update(configuracion)
+    configurar_reloj(aplicacion.config)
     if not aplicacion.config.get("SQLALCHEMY_DATABASE_URI"):
         aplicacion.config["SQLALCHEMY_DATABASE_URI"] = obtener_url()
 
@@ -42,4 +44,16 @@ def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
     registrar_errores(aplicacion)
     aplicacion.register_blueprint(diagnostico, url_prefix="/api/v1")
     aplicacion.register_blueprint(creditos, url_prefix="/api/v1")
+    if aplicacion.config["MODO_DEMOSTRACION"]:
+        aplicacion.logger.warning(
+            "modo_demostracion_activo",
+            extra={"fecha_negocio": aplicacion.config["FECHA_DEMOSTRACION"].isoformat()},
+        )
+
+        @aplicacion.after_request
+        def identificar_demostracion(respuesta):
+            respuesta.headers["X-Modo-Demostracion"] = "true"
+            respuesta.headers["X-Fecha-Negocio"] = fecha_negocio().isoformat()
+            return respuesta
+
     return aplicacion

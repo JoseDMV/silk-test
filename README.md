@@ -2,7 +2,38 @@
 
 Implementación de la prueba técnica de Desarrollador Full Stack IA: PostgreSQL, Flask, SQLAlchemy, cálculos financieros y registro contable de partida doble.
 
-## Inicio rápido con Docker
+## Evaluación reproducible con Docker
+
+Para evaluar los endpoints en enero de 2027 o en otra fecha, se incluye una demo con
+**fecha de negocio fija en 2026-12-28**, cliente ficticio y certificación válida para
+ese período. La API identifica expresamente este modo; no se presenta como operación
+real de enero ni se extiende la vigencia de una certificación.
+
+```bash
+bash utilidades/preparar_entorno_docker.sh
+bash utilidades/demostracion_docker.sh up --build --detach --wait
+bash utilidades/demostracion_docker.sh run --rm herramientas python -m utilidades.preparar_demostracion
+curl --fail --silent --show-error http://127.0.0.1:8082/api/v1/salud
+```
+
+La salud devuelve `modo_demostracion: true` y `fecha_negocio: "2026-12-28"`.
+Utilizar `http://127.0.0.1:8082` para los cuatro endpoints de esta demo.
+Su proyecto `silk-demo` tiene un volumen propio y no comparte los créditos del entorno
+normal. Las respuestas llevan `X-Modo-Demostracion` y `X-Fecha-Negocio`.
+
+Para ejecutar las pruebas o detener esta demo conservando datos:
+
+```bash
+bash utilidades/demostracion_docker.sh --profile pruebas run --build --rm pruebas
+bash utilidades/demostracion_docker.sh stop
+```
+
+## Ejecución con fecha real
+
+Este modo usa hoy en Colombia y requiere certificaciones oficiales para cada fecha
+operada. Si falta una vigencia, rechaza la operación; no cambia automáticamente a demo.
+El modo de demostración está desactivado de forma predeterminada.
+
 
 Con Docker iniciado, desde la raíz del repositorio:
 
@@ -243,6 +274,7 @@ PostgreSQL de solo lectura. Un resultado con hallazgos o cobertura incompleta te
 con código 2; consultar siempre el detalle. Las
 [respuestas del ejercicio 5](ejercicio5/respuestas.md) explican las siete consultas,
 la revisión de intereses y el procedimiento previsto de conciliación.
+
 ## Reparación auditada
 
 Aplicar las migraciones pendientes y comprobar el esquema:
@@ -270,6 +302,16 @@ La reparación conserva asientos originales, usa reversiones para los válidos y
 un sustituto auditado para los registros heredados inválidos. Puede reconstruir las
 aplicaciones de pagos cuando faltan causaciones históricas y recalcular saldo y estado.
 La conciliación diaria descrita en el diseño aún no está programada como un trabajo automático.
+
+## Entregables
+
+| Requisito de entrega | Ubicación |
+| --- | --- |
+| Instalación y ejecución | Este README y [guía de Docker](documentacion/docker.md). |
+| Código fuente completo | `aplicacion/`, `utilidades/` y `wsgi.py`. |
+| Migraciones de base de datos | `migraciones/` y scripts de `base_datos/`. |
+| Pruebas | `pruebas/unitarias/` y `pruebas/integracion/`. |
+| Documentación de API | [api.md](documentacion/api.md). |
 
 ## Respuestas del examen
 

@@ -1,8 +1,8 @@
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal, InvalidOperation, localcontext
-from zoneinfo import ZoneInfo
 
 from aplicacion.errores import ErrorAplicacion
+from aplicacion.fechas import fecha_negocio
 from aplicacion.servicios.simulacion import MAXIMA_TASA, MAXIMO_IMPORTE, DatosSimulacion
 
 CAMPOS_OBLIGATORIOS = {"monto", "tasa", "tipo_tasa", "plazo_meses", "modalidad_pago"}
@@ -51,7 +51,7 @@ def validar_simulacion(contenido) -> DatosSimulacion:
     if contenido["modalidad_pago"] not in ("cuota_fija", "abono_constante_capital"):
         rechazar_datos("Field 'modalidad_pago' must be cuota_fija or abono_constante_capital.")
 
-    fecha = datetime.now(ZoneInfo("America/Bogota")).date()
+    fecha = fecha_negocio()
     if "fecha_desembolso" in contenido:
         valor = contenido["fecha_desembolso"]
         try:

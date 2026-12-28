@@ -4,13 +4,17 @@ from sqlalchemy.exc import SQLAlchemyError
 
 from aplicacion.errores import ErrorAplicacion
 from aplicacion.extensiones import base_datos
+from aplicacion.fechas import fecha_negocio
 
 diagnostico = Blueprint("diagnostico", __name__)
 
 
 @diagnostico.get("/salud")
 def consultar_salud():
-    return jsonify(estado="activo")
+    datos = {"estado": "activo"}
+    if current_app.config["MODO_DEMOSTRACION"]:
+        datos.update(modo_demostracion=True, fecha_negocio=fecha_negocio().isoformat())
+    return jsonify(datos)
 
 
 @diagnostico.get("/disponibilidad")

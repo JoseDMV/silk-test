@@ -1,0 +1,11 @@
+name: silk-demo
+
+services:
+  api:
+    environment:
+      MODO_DEMOSTRACION: "true"
+      FECHA_DEMOSTRACION: "2026-12-28"
+  herramientas:
+    environment:
+      MODO_DEMOSTRACION: "true"
+      FECHA_DEMOSTRACION: "2026-12-28"

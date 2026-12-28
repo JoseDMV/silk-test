@@ -1,0 +1,28 @@
+{
+  "resultado": "correcto",
+  "demo_disponible": "http://127.0.0.1:8082",
+  "salud_demostracion": {
+    "estado": "activo",
+    "modo_demostracion": true,
+    "fecha_negocio": "2026-12-28"
+  },
+  "cabeceras_demo": {
+    "X-Modo-Demostracion": "true",
+    "X-Fecha-Negocio": "2026-12-28"
+  },
+  "modo_normal_8080": {
+    "estado": "activo"
+  },
+  "recorrido_http_temporal": {
+    "proyecto": "silk-demo-verificacion",
+    "creacion": 201,
+    "primer_pago": 201,
+    "reintento": 200,
+    "fecha_pago": "2026-12-28",
+    "fecha_extracto": "2026-12-28",
+    "pagos": 1,
+    "saldo_capital": "900.00"
+  },
+  "certificaciones": "Se conservan sin alterar tasas ni fechas.",
+  "calendario_enero": "Las pruebas automatizadas simulan 2027-01-15: modo normal rechaza sin certificación y demo usa 2026-12-28."
+}

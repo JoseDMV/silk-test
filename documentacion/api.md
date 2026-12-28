@@ -18,6 +18,19 @@ Usar uno de los dos comandos, no ambos en el mismo puerto. Detener con `Ctrl+C`.
 La configuración de conexión se toma de `.env`; también se admite `DATABASE_URL`.
 Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic.
 
+## Fecha de negocio y modo de evaluación
+
+Por defecto se utiliza la fecha real de Colombia. La demo reproducible de Docker usa
+`2026-12-28` y se ejecuta aparte en `http://127.0.0.1:8082`; ver
+[configuración de la demo](docker.md#demo-reproducible-para-evaluación).
+
+En ese modo, todas las respuestas incluyen `X-Modo-Demostracion: true` y
+`X-Fecha-Negocio: 2026-12-28`. `/api/v1/salud` añade `modo_demostracion` y `fecha_negocio`.
+Las validaciones que requieren hoy comparan contra la fecha de negocio de ese entorno.
+Los mensajes de error mantienen el inglés y no se permite cambiar el reloj desde la solicitud.
+La certificación conserva sus fechas originales; el modo normal continúa exigiendo
+una certificación oficial vigente para cada día operado.
+
 ## Rutas implementadas
 
 | Método | Ruta | Propósito |
@@ -130,7 +143,7 @@ No se permite cambiar la política de capacidad ni la certificación desde el JS
 
 Devuelve `201` con `credito`, `plan_pagos`, `totales` y `asiento_desembolso`.
 El crédito queda en `desembolsado`, con saldo igual al monto aprobado, cuotas, cargos de
-capital y asiento cuadrado y confirmado. Los intereses se causarán en una etapa posterior.
+capital y asiento cuadrado y confirmado. Los intereses se causan al registrar pagos; el extracto también puede proyectarlos sin contabilizarlos.
 Todo se guarda en una sola transacción. Cada llamada válida crea un préstamo nuevo;
 no se debe repetir un POST para volver a consultar el mismo préstamo.
 
@@ -275,8 +288,8 @@ Los mensajes están en inglés, conforme al enunciado; las claves propias están
 | 503 | `BASE_DATOS_NO_DISPONIBLE` | `Database unavailable.` |
 
 El manejador central revierte operaciones pendientes de la sesión cuando ocurre un error.
-Un `commit` realizado antes del error ya es permanente; las futuras operaciones de negocio
-se diseñarán para confirmar una sola transacción al finalizar correctamente.
+Un `commit` realizado antes del error ya es permanente; los servicios de creación y pago
+confirman una sola transacción al finalizar correctamente.
 
 Las respuestas llevan la cabecera `X-Request-ID`, generada por el servidor para cada
 solicitud. El mismo identificador aparece en el cuerpo de error y en los registros.
@@ -294,7 +307,7 @@ SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
 
 Los cuatro endpoints de la Parte 2 están implementados y sus rutas conservan los nombres
 del PDF. Los requisitos teóricos de AWS, la presentación financiera y las herramientas
-de reparación y conciliación se completarán en sus respectivas partes.
+de reparación y conciliación se documentan en los ejercicios 3, 4 y 5 respectivamente.
 
 ## Organización
 
