@@ -1,3 +1,4 @@
+import os
 from collections.abc import Mapping
 from typing import Any
 
@@ -7,6 +8,7 @@ from aplicacion.errores import registrar_errores
 from aplicacion.extensiones import base_datos
 from aplicacion.json_decimal import ProveedorJSONDecimal
 from aplicacion.modelos import configurar_modelos
+from aplicacion.politicas import validar_limite_endeudamiento
 from aplicacion.registros import configurar_registros
 from aplicacion.rutas.creditos import creditos
 from aplicacion.rutas.diagnostico import diagnostico
@@ -31,6 +33,9 @@ def crear_aplicacion(configuracion: Mapping[str, Any] | None = None) -> Flask:
     if not aplicacion.config.get("SQLALCHEMY_DATABASE_URI"):
         aplicacion.config["SQLALCHEMY_DATABASE_URI"] = obtener_url()
 
+    aplicacion.config["LIMITE_ENDEUDAMIENTO"] = validar_limite_endeudamiento(
+        aplicacion.config.get("LIMITE_ENDEUDAMIENTO", os.getenv("LIMITE_ENDEUDAMIENTO", "0.35"))
+    )
     base_datos.init_app(aplicacion)
     configurar_modelos()
     configurar_registros(aplicacion)

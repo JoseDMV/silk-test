@@ -50,9 +50,17 @@ la transacción, el asiento debe estar confirmado, tener al menos dos líneas y 
 Después no se permite editarlo ni eliminarlo mediante operaciones ordinarias; una
 corrección financiera se representará con reversión y reemplazo, conservando trazabilidad.
 
-**Pendiente:** seleccionar y citar al menos tres cuentas del catálogo PUC aplicable,
-verificar sus códigos y cargar el catálogo de demostración. Las cuentas `PRUEBA_*` de
-las pruebas son sintéticas y no constituyen una respuesta sobre el PUC colombiano.
+Para el caso financiero se usan, entre otras, estas cuentas del CUIF de la SFC:
+
+- `111505`, bancos nacionales: disponible para desembolsos y recaudos.
+- `140805`, cartera de consumo categoría A: capital por cobrar.
+- `160520`, intereses de consumo categoría A: intereses causados por cobrar.
+- `410204`, créditos de consumo: ingreso financiero por intereses.
+
+La SFC documenta que el CUIF sustituyó el PUC financiero. Los códigos, su fuente oficial
+y el alcance de esta selección están en
+[fuentes_contables.md](../documentacion/fuentes_contables.md).
+Las cuentas `PRUEBA_*` siguen siendo datos sintéticos exclusivos de las pruebas del esquema.
 
 Referencias: [modelo, sección 5](../documentacion/modelo_datos.md#5-integridad-y-concurrencia),
 [diccionario](../documentacion/diccionario_base_datos.md) y [SQL](../base_datos/001_esquema.sql).

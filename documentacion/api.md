@@ -25,6 +25,7 @@ Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic
 | GET | `/api/v1/salud` | Comprobar que el proceso responde; no consulta PostgreSQL. |
 | GET | `/api/v1/disponibilidad` | Comprobar la conexión ejecutando `SELECT 1` con SQLAlchemy. |
 | POST | `/api/v1/loans/simulate` | Obtener el plan completo de amortización y sus totales. |
+| POST | `/api/v1/loans` | Crear un crédito con cuotas y asiento de desembolso. |
 
 ### Salud
 
@@ -92,6 +93,61 @@ Una combinación que no permite construir el plan con la precisión soportada de
 con código `SIMULACION_INVALIDA`. Los mensajes concretos están en inglés.
 La ruta no consulta ni modifica la base de datos y no realiza una aprobación de crédito.
 
+## Crear un crédito
+
+Preparar una vez los datos de demostración:
+
+```bash
+uv run python -m utilidades.preparar_demostracion
+```
+
+Enviar la solicitud con el servidor actualizado:
+
+```bash
+curl --silent --show-error \
+  --json @ejemplos/crear_credito.json \
+  http://127.0.0.1:8000/api/v1/loans | python3 -m json.tool
+```
+
+```json
+{
+  "cliente_id": "11111111-1111-4111-8111-111111111111",
+  "monto": "20000000.00",
+  "tasa": "0.24",
+  "tipo_tasa": "NMV",
+  "plazo_meses": 12,
+  "modalidad_pago": "cuota_fija"
+}
+```
+
+Los campos de simulación mantienen sus tipos y límites. `cliente_id` debe ser un UUID
+existente. `monto_aprobado` es opcional y por defecto coincide con `monto`; debe ser
+positivo y no superar el solicitado. La simulación de este crédito usa el monto aprobado.
+`fecha_desembolso` es opcional y debe coincidir con la fecha actual de Bogotá si se envía.
+No se permite cambiar la política de capacidad ni la certificación desde el JSON.
+
+Devuelve `201` con `credito`, `plan_pagos`, `totales` y `asiento_desembolso`.
+El crédito queda en `desembolsado`, con saldo igual al monto aprobado, cuotas, cargos de
+capital y asiento cuadrado y confirmado. Los intereses se causarán en una etapa posterior.
+Todo se guarda en una sola transacción. Cada llamada válida crea un préstamo nuevo;
+no se debe repetir un POST para volver a consultar el mismo préstamo.
+
+| Estado | Código de error | Motivo |
+| --- | --- | --- |
+| 422 | `DATOS_INVALIDOS` | Campos requeridos, UUID, montos, fechas u otros datos inválidos. |
+| 404 | `CLIENTE_NO_ENCONTRADO` | El cliente no existe. |
+| 422 | `SCORING_INSUFICIENTE` | Scoring menor o igual a 600. |
+| 422 | `CLIENTE_EN_MORA` | Estado de mora o cargos vencidos con saldo. |
+| 422 | `CAPACIDAD_INSUFICIENTE` | La nueva cuota supera la capacidad evaluada. |
+| 422 | `TASA_EXCEDE_USURA` | La tasa contractual convertida a EA supera el límite aplicable. |
+| 422 | `SIMULACION_INVALIDA` | No se puede generar el plan con la precisión soportada. |
+| 503 | `TASA_USURA_NO_DISPONIBLE` | Falta una certificación para la modalidad y fecha. |
+| 503 | `CATALOGO_NO_DISPONIBLE` | Falta una cuenta contable o no permite movimientos. |
+| 503 | `BASE_DATOS_NO_DISPONIBLE` | No se puede completar la operación por un fallo operativo de la base. |
+
+Los errores conservan mensajes en inglés e identificador de solicitud. La implementación
+y las políticas se explican en [creacion_creditos.md](creacion_creditos.md).
+
 ## Errores
 
 Los errores HTTP, los de negocio y los inesperados comparten el siguiente formato.
@@ -135,7 +191,6 @@ SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
 Las siguientes rutas conservan exactamente los nombres del enunciado. Se implementarán
 en los próximos pasos; todavía no están disponibles:
 
-- `POST /api/v1/loans`
 - `POST /api/v1/loans/{loan_id}/payments`
 - `GET /api/v1/loans/{loan_id}/statement`
 
@@ -144,9 +199,11 @@ en los próximos pasos; todavía no están disponibles:
 - `aplicacion/__init__.py`: función `crear_aplicacion`, configuración y registro de módulos.
 - `aplicacion/extensiones.py`: instancia compartida de SQLAlchemy, inicializada por aplicación.
 - `aplicacion/rutas/diagnostico.py`: Blueprint con las rutas de diagnóstico.
-- `aplicacion/rutas/creditos.py`: Blueprint de créditos con el simulador.
+- `aplicacion/rutas/creditos.py`: Blueprint de simulación y creación de créditos.
 - `aplicacion/validaciones/simulacion.py`: validación y conversión de entradas.
 - `aplicacion/servicios/simulacion.py`: cálculos financieros y plan de amortización.
+- `aplicacion/servicios/creditos.py`: elegibilidad y creación transaccional.
+- `aplicacion/servicios/contabilidad.py`: construcción de asientos contables.
 - `aplicacion/json_decimal.py`: lectura de decimales JSON sin pasar por `float`.
 - `aplicacion/errores.py`: formato y manejo central de errores.
 - `aplicacion/registros.py`: registros JSON y seguimiento de solicitudes.
@@ -154,8 +211,8 @@ en los próximos pasos; todavía no están disponibles:
 
 La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
 Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia. Las doce tablas ya cuentan con
-[modelos ORM](modelos_sqlalchemy.md); las operaciones transaccionales de creación y pago
-de créditos vendrán después.
+[modelos ORM](modelos_sqlalchemy.md). La creación ya utiliza una transacción completa;
+los pagos y los extractos vendrán después.
 
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)

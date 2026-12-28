@@ -8,4 +8,11 @@ relaciones y campos calculados. Alembic conoce sus metadatos y comprueba que no 
 cambios de esquema pendientes. El recorrido del código está en
 [modelos_sqlalchemy.md](../documentacion/modelos_sqlalchemy.md).
 
-La creación de créditos, los pagos y los extractos aún están pendientes.
+Están implementados dos de los cuatro endpoints:
+
+- `POST /api/v1/loans/simulate`: amortización sin persistencia.
+- `POST /api/v1/loans`: elegibilidad, usura, cuotas y asiento de desembolso en una sola transacción.
+
+El recorrido de la creación y las decisiones de capacidad, contabilidad y concurrencia
+están en [creacion_creditos.md](../documentacion/creacion_creditos.md).
+Los pagos y los extractos aún están pendientes.

@@ -1,0 +1,10 @@
+[
+  {
+    "modalidad_credito": "consumo_ordinario",
+    "vigente_desde": "2026-12-01",
+    "vigente_hasta": "2026-12-31",
+    "tasa_efectiva_anual": "0.2927",
+    "referencia_certificacion": "Resolución SFC 1908 de 2026",
+    "fuente": "https://www.superfinanciera.gov.co/publicaciones/10116342/superfinanciera-certifica-el-interes-bancario-corriente/"
+  }
+]

@@ -1,0 +1,97 @@
+{
+  "catalogo": "CUIF de la Superintendencia Financiera de Colombia",
+  "fuente": "https://www.superfinanciera.gov.co/loader.php?idFile=1011029&lFuncion=descargar&lServicio=Tools2&lTipo=descargas",
+  "consulta": "2026-12-27",
+  "cuentas": [
+    {
+      "codigo": "110505",
+      "nombre": "EFECTIVO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "111505",
+      "nombre": "BANCOS NACIONALES",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "140805",
+      "nombre": "CATEGORÍA A RIESGO NORMAL CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "140810",
+      "nombre": "CATEGORÍA B RIESGO ACEPTABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "140815",
+      "nombre": "CATEGORÍA C RIESGO APRECIABLE CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "140820",
+      "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "140825",
+      "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD CARTERA Y OPERACIONES DE LEASING DE CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "160520",
+      "nombre": "CATEGORÍA A RIESGO NORMAL, CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "160522",
+      "nombre": "CATEGORÍA B RIESGO ACEPTABLE, CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "160524",
+      "nombre": "CATEGORÍA C RIESGO APRECIABLE, CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "160526",
+      "nombre": "CATEGORÍA D RIESGO SIGNIFICATIVO, CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "160528",
+      "nombre": "CATEGORÍA E RIESGO DE INCOBRABILIDAD, CONSUMO",
+      "naturaleza": "debito",
+      "tipo_cuenta": "activo"
+    },
+    {
+      "codigo": "253705",
+      "nombre": "POR PRIMAS RECAUDADAS",
+      "naturaleza": "credito",
+      "tipo_cuenta": "pasivo"
+    },
+    {
+      "codigo": "410204",
+      "nombre": "CRÉDITOS DE CONSUMO",
+      "naturaleza": "credito",
+      "tipo_cuenta": "ingreso"
+    },
+    {
+      "codigo": "410238",
+      "nombre": "MORATORIOS CARTERA DE CONSUMO",
+      "naturaleza": "credito",
+      "tipo_cuenta": "ingreso"
+    }
+  ]
+}

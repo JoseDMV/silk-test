@@ -67,7 +67,8 @@ curl -i http://127.0.0.1:8000/api/v1/disponibilidad
 La primera ruta comprueba que Flask responde; la segunda verifica su conexión a PostgreSQL.
 La aplicación usa Application Factory, un Blueprint, errores centralizados y registros JSON.
 El simulador `POST /api/v1/loans/simulate` ya calcula cuota fija y abono constante a capital,
-con conversión de tasas NMV y EA. La creación de créditos y sus pagos se implementarán después.
+con conversión de tasas NMV y EA. `POST /api/v1/loans` crea el crédito, su plan y el asiento
+de desembolso tras validar elegibilidad y usura. Los pagos y los extractos se implementarán después.
 Ver [documentación de la API](documentacion/api.md) para las respuestas, errores y ejecución con Gunicorn.
 
 Para simular el crédito del ejercicio:
@@ -90,6 +91,24 @@ uv run alembic check
 ```
 
 Los modelos no crean ni migran tablas al arrancar Flask. Alembic sigue administrando el esquema.
+
+Para preparar y crear un crédito de demostración:
+
+```bash
+uv run python -m utilidades.preparar_demostracion
+curl --silent --show-error \
+  --json @ejemplos/crear_credito.json \
+  http://127.0.0.1:8000/api/v1/loans | python3 -m json.tool
+```
+
+La preparación carga cuentas contables verificadas, la certificación documentada y un cliente
+ficticio. La creación guarda un crédito nuevo con cada POST válido. La tasa se acepta solo
+si hay certificación para la fecha; el archivo inicial cubre diciembre de 2026.
+Ver [creación de créditos](documentacion/creacion_creditos.md) y
+[fuentes contables](documentacion/fuentes_contables.md).
+
+La política `LIMITE_ENDEUDAMIENTO` usa `0.35` por defecto y se puede configurar en `.env`.
+Es una decisión de la demo, no un porcentaje atribuido a la normativa.
 
 ## Verificación
 
@@ -143,7 +162,7 @@ La arquitectura AWS será un diseño de producción; la demo se ejecutará local
 
 ## Estado
 
-Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación de créditos, los pagos y los extractos se desarrollarán en las etapas siguientes.
+Entorno y esquema PostgreSQL verificados. Se incluyen la migración inicial, pruebas de integridad y concurrencia, y la estructura Flask conectada a PostgreSQL con pruebas unitarias y de integración. El simulador financiero está implementado sin persistencia. Las doce tablas ya tienen modelos ORM. La creación transaccional de créditos está implementada. Los pagos y los extractos se desarrollarán en las etapas siguientes.
 
 - [Documentación de la API](documentacion/api.md).
 - [Diccionario de la base de datos](documentacion/diccionario_base_datos.md).

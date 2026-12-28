@@ -23,7 +23,7 @@ Un pago registra el dinero recibido. Sus aplicaciones detallan cuánto cubrió d
 | `pagos` | Recepción del dinero, medio y referencia de idempotencia. |
 | `aplicaciones_pago` | Distribución de cada pago entre los cargos del crédito. |
 | `tasas_usura` | Límite efectivo anual por modalidad y periodo de vigencia, con referencia a su fuente. |
-| `cuentas_contables` | Catálogo de cuentas, código, nombre y naturaleza. Los códigos se verificarán antes de cargar datos. |
+| `cuentas_contables` | Catálogo de cuentas, código, nombre y naturaleza. Los códigos de demostración se verificaron contra el catálogo CUIF de la SFC. |
 | `asientos_contables` | Cabecera del evento contable, fecha, crédito, tipo y referencia de origen. |
 | `movimientos_contables` | Líneas de débito o crédito de cada asiento, asociadas a una cuenta. |
 | `provisiones_cartera` | Evaluaciones históricas de provisión con fecha, riesgo, base, método y resultado. |
@@ -116,4 +116,4 @@ El proceso de causación reutilizará las mismas reglas tanto en operación diar
 
 El SQL genera automáticamente la tasa efectiva anual del crédito a partir de su tasa original y la suma de conceptos de cada cuota. El diccionario indica todas las columnas generadas. La vigencia de la certificación y su comparación con la tasa contractual se validarán en el servicio de creación del crédito.
 
-El catálogo contable de la aplicación permanece vacío hasta cargar cuentas verificadas; las pruebas emplean un catálogo sintético separado.
+El catálogo contable se carga explícitamente con `utilidades.preparar_demostracion`, a partir de cuentas verificadas del CUIF de la SFC. Las pruebas del esquema conservan además sus cuentas sintéticas separadas. Ver [fuentes_contables.md](fuentes_contables.md).
