@@ -2,7 +2,7 @@
 
 Este paso corresponde a la Parte 2 del PDF: traducir el esquema de la Parte 1 a modelos ORM.
 Las doce tablas ya existen. Declarar sus clases no crea tablas nuevas ni ejecuta una migración.
-El siguiente paso será implementar `POST /api/v1/loans` con elegibilidad y contabilidad.
+La [creación de créditos](creacion_creditos.md) y [los pagos](pagos.md) ya utilizan estos modelos con elegibilidad y contabilidad.
 
 ## Archivos
 

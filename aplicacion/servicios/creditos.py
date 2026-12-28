@@ -225,3 +225,16 @@ def crear_credito(sesion, solicitud: SolicitudCredito, limite: Decimal) -> dict:
             },
         }
     return resultado
+
+
+def bloquear_credito(sesion, identificador) -> Credito:
+    cliente_id = sesion.scalar(select(Credito.cliente_id).where(Credito.id == identificador))
+    if cliente_id is None:
+        raise ErrorOperacion("Loan not found.", "CREDITO_NO_ENCONTRADO", 404)
+    sesion.execute(select(Cliente.id).where(Cliente.id == cliente_id).with_for_update())
+    credito = sesion.scalar(select(Credito).where(Credito.id == identificador).with_for_update())
+    if credito.cliente_id != cliente_id:
+        raise ErrorOperacion(
+            "Loan ownership changed; retry the operation.", "CREDITO_MODIFICADO", 409
+        )
+    return credito

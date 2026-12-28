@@ -25,7 +25,6 @@ Referencias: [simulador, sección Tasas](../documentacion/simulador.md#tasas),
 - Diferencia entre interés simple y compuesto y su uso en créditos de consumo.
 - Asientos PUC del desembolso, causación del primer mes y primer recaudo.
 - Provisión de cartera, método regulatorio aplicable y relación con el modelo.
-- Causación frente a caja y reconocimiento de intereses no cobrados.
 - Tasa de usura: certificación, vigencia y consecuencias de excederla.
 
 Las respuestas regulatorias se completarán con fuentes oficiales; no se atribuirán a
@@ -51,6 +50,32 @@ La tabla completa y sus fechas están en
 La entrada reproducible está en
 [ejemplos/simulacion_cuota_fija.json](../ejemplos/simulacion_cuota_fija.json).
 
-**Pendientes del ejercicio:** liquidar 15 días de mora de la cuota 6 con su fórmula,
-presentar la tabla en formato de informe y documentar los asientos PUC de desembolso
-y primer recaudo.
+Para la mora de la cuota 6 se asume que las cinco anteriores se pagaron oportunamente.
+La base es su capital vencido, `1,646,396.38` COP; no se cobra mora sobre los intereses.
+Se usa la tasa corriente mensual del contrato y el límite EA supuesto en el PDF:
+
+```text
+i_corriente = 0.24 / 12 = 0.02
+i_limite_mensual = (1 + 0.2762)^(1/12) - 1 ≈ 0.02053184632526
+i_mora = min(0.02 * 1.5, i_limite_mensual)
+interes_mora = 1646396.38 * (i_mora / 30) * 15
+interes_mora = 16901.78 COP, redondeado a centavos
+```
+
+No se divide directamente la tasa EA entre doce. El cálculo está implementado en
+[finanzas.py](../aplicacion/servicios/finanzas.py) y comprobado por una prueba unitaria.
+
+**Pendientes del ejercicio:** presentar la tabla en formato de informe y documentar los
+asientos de desembolso y primer recaudo con las cuentas verificadas.
+
+### 4.4. Causación frente a caja
+
+La contabilidad por causación reconoce el ingreso cuando se genera, aunque el cliente
+no haya pagado. La contabilidad de caja lo reconoce al recibir el dinero. Confundirlas
+ocultaría intereses ya ganados pero pendientes de recaudo.
+
+En este sistema, la causación debita intereses por cobrar y acredita ingreso financiero.
+Al recaudar, se debita bancos y se acredita esa cuenta por cobrar; no se vuelve a reconocer
+el mismo ingreso. Los cargos, asientos y movimientos permiten separar ambos momentos.
+La rutina reconoce cada día y cierra el total mensual con redondeo acumulado.
+Ver [pagos.md](../documentacion/pagos.md).

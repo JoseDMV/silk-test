@@ -1,0 +1,9 @@
+Primera solicitud: HTTP 201
+Segunda solicitud: HTTP 200
+Mismo identificador de pago: True
+Importe del pago: 1000000.00 COP
+Saldo de capital tras ese pago: 19000000.00 COP
+Estado tras ese pago: al_dia
+Aplicaciones:
+  capital: 1000000.00 COP
+El reintento devolvió el resultado original y no registró otro pago.

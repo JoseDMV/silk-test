@@ -21,8 +21,8 @@ Referencias: [modelo, sección 4](../documentacion/modelo_datos.md#4-tipos-y-pre
 
 Cada operación debe bloquear el crédito con `SELECT ... FOR UPDATE` dentro de una
 transacción. Mientras un pago calcula y aplica los saldos, otro pago del mismo crédito
-espera; al continuar debe utilizar los saldos actualizados. El servicio bloqueará los
-cargos en un orden estable y confirmará pago, aplicaciones, saldo y asiento juntos.
+espera; al continuar debe utilizar los saldos actualizados. El servicio bloquea los
+cargos en un orden estable y confirma pago, aplicaciones, saldo y asiento juntos.
 
 El esquema ya serializa escrituras financieras mediante un bloqueo de la fila del crédito.
 Sus validaciones diferidas comprueban que un pago se aplique por su importe completo y que
@@ -31,9 +31,11 @@ de 100 verifica que solo uno pueda confirmarse.
 
 La restricción única `(medio_pago, referencia_pago)` evita repetir un callback del mismo
 canal. Eso resuelve la duplicación de un evento, mientras que los bloqueos resuelven la
-competencia entre eventos diferentes. El endpoint pendiente deberá devolver el resultado
+competencia entre eventos diferentes. El endpoint ya devuelve el resultado
 original ante una repetición idéntica y conflicto si la referencia se reutiliza con datos
-incompatibles; la restricción única por sí sola no implementa toda esa respuesta HTTP.
+incompatibles. Un bloqueo transaccional por canal y referencia coordina incluso solicitudes
+de clientes diferentes antes de insertar el pago. La restricción única por sí sola no
+implementa toda esa respuesta HTTP. Ver [pagos.md](../documentacion/pagos.md).
 
 Referencias: [modelo, sección 5](../documentacion/modelo_datos.md#5-integridad-y-concurrencia),
 [SQL](../base_datos/001_esquema.sql) y

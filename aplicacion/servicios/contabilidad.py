@@ -11,6 +11,22 @@ CUENTAS_CAPITAL = dict(
     zip("ABCDE", ("140805", "140810", "140815", "140820", "140825"), strict=True)
 )
 
+CUENTAS_INTERESES = dict(
+    zip("ABCDE", ("160520", "160522", "160524", "160526", "160528"), strict=True)
+)
+CUENTAS_OTROS = dict(zip("ABCDE", ("163705", "163710", "163715", "163720", "163725"), strict=True))
+CUENTA_INGRESO_CORRIENTE = "410204"
+CUENTA_INGRESO_MORA = "410238"
+CUENTA_EFECTIVO = "110505"
+
+
+def cuenta_por_concepto(concepto: str, riesgo: str) -> str:
+    if concepto == "capital":
+        return CUENTAS_CAPITAL[riesgo]
+    if concepto in ("interes_corriente", "interes_mora"):
+        return CUENTAS_INTERESES[riesgo]
+    return CUENTAS_OTROS[riesgo]
+
 
 def registrar_asiento(
     sesion,

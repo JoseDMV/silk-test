@@ -1,0 +1,41 @@
+{
+  "pago": {
+    "id": "640b157a-312e-4170-9c5f-5c8bb4d4d245",
+    "credito_id": "539acc1c-b915-4764-9170-fddb78287774",
+    "fecha_pago": "2026-12-28",
+    "monto": "1000000.00",
+    "medio_pago": "PSE",
+    "referencia_pago": "DEMO-PSE-001"
+  },
+  "aplicaciones": [
+    {
+      "cargo_id": "80e6548c-b5df-493c-868d-363838ba41a6",
+      "cuota_id": "2ad06f05-3eb8-488d-9f57-8c7d4c0af0b4",
+      "concepto": "capital",
+      "importe_aplicado": "1000000.00"
+    }
+  ],
+  "credito": {
+    "id": "539acc1c-b915-4764-9170-fddb78287774",
+    "estado": "al_dia",
+    "saldo_capital": "19000000.00"
+  },
+  "asiento_recaudo": {
+    "id": "272630e4-693b-41d5-8ea5-144606c3a6de",
+    "estado": "confirmado",
+    "total_debito": "1000000.00",
+    "total_credito": "1000000.00",
+    "movimientos": [
+      {
+        "codigo_cuenta": "111505",
+        "debito": "1000000.00",
+        "credito": "0.00"
+      },
+      {
+        "codigo_cuenta": "140805",
+        "debito": "0.00",
+        "credito": "1000000.00"
+      }
+    ]
+  }
+}

@@ -26,6 +26,7 @@ Ninguno de estos comandos crea tablas: esa responsabilidad corresponde a Alembic
 | GET | `/api/v1/disponibilidad` | Comprobar la conexión ejecutando `SELECT 1` con SQLAlchemy. |
 | POST | `/api/v1/loans/simulate` | Obtener el plan completo de amortización y sus totales. |
 | POST | `/api/v1/loans` | Crear un crédito con cuotas y asiento de desembolso. |
+| POST | `/api/v1/loans/{loan_id}/payments` | Registrar un pago idempotente, aplicar cargos y actualizar saldo. |
 
 ### Salud
 
@@ -148,6 +149,64 @@ no se debe repetir un POST para volver a consultar el mismo préstamo.
 Los errores conservan mensajes en inglés e identificador de solicitud. La implementación
 y las políticas se explican en [creacion_creditos.md](creacion_creditos.md).
 
+## Registrar un pago
+
+```json
+{
+  "monto": "1000000.00",
+  "medio_pago": "PSE",
+  "referencia_pago": "DEMO-PSE-001"
+}
+```
+
+Se envía a `POST /api/v1/loans/{loan_id}/payments`, sustituyendo `{loan_id}` por el UUID
+real del crédito. `monto` debe ser positivo y admite dos decimales. Los canales válidos
+son `PSE`, `CONSIGNACION`, `DEBITO_AUTOMATICO` y `CORRESPONSAL_BANCARIO`. La referencia
+es un texto no vacío de hasta 150 caracteres; se quitan espacios exteriores y se rechazan
+caracteres de control. No se aceptan campos desconocidos.
+
+`fecha_pago` es opcional. Un pago nuevo debe usar la fecha actual de Bogotá. En un reintento
+sin fecha se recupera la original; una fecha explícita igual a la original también es válida.
+El servicio compara crédito, importe, canal, referencia y fecha antes de repetir una operación.
+
+La primera respuesta es `201`; la repetición idéntica devuelve `200`, el mismo cuerpo y
+el mismo UUID de pago. La cabecera `X-Pago-Repetido` indica `false` o `true`.
+La respuesta contiene `pago`, `aplicaciones`, `credito` y `asiento_recaudo`, con importes
+en cadenas decimales. El estado y saldo de un reintento corresponden al momento del pago
+original, aunque haya operaciones posteriores.
+
+La operación causa intereses aplicables, distribuye el pago por costas, seguros, mora,
+corriente y capital, actualiza saldo y estado, y registra el asiento y la auditoría en una
+transacción. No cobra intereses futuros del plan. La causación diaria y los anticipos
+siguen las convenciones documentadas en [pagos.md](pagos.md).
+
+| Estado | Código | Motivo |
+| --- | --- | --- |
+| 422 | `DATOS_INVALIDOS` | Campos del pago inválidos. |
+| 404 | `CREDITO_NO_ENCONTRADO` | UUID de crédito inexistente; un UUID mal formado también devuelve 404. |
+| 409 | `REFERENCIA_EN_CONFLICTO` | La referencia del canal ya se utilizó con datos diferentes. |
+| 409 | `IDEMPOTENCIA_NO_DISPONIBLE` | Un pago histórico no conserva la respuesta original. |
+| 409 | `ESTADO_NO_ADMITE_PAGO` | Crédito radicado, aprobado, castigado o ya pagado para un pago nuevo. |
+| 422 | `FECHA_PAGO_INVALIDA` | Pago nuevo con una fecha distinta de la actual o anterior al desembolso. |
+| 422 | `PAGO_EXCEDE_DEUDA` | El importe supera todos los cargos reconocidos pendientes. |
+| 409 | `SALDO_INCONSISTENTE` | Cargos originales o saldo de capital requieren conciliación. |
+| 409 | `HISTORIAL_INCONSISTENTE` | Causaciones históricas incompletas o incompatibles requieren reparación. |
+| 503 | `TASA_USURA_NO_DISPONIBLE` | Falta una certificación para algún día de interés. |
+| 503 | `CATALOGO_NO_DISPONIBLE` | Cuenta contable faltante o deshabilitada. |
+| 503 | `BASE_DATOS_NO_DISPONIBLE` | Fallo operativo de PostgreSQL. |
+
+Si la historia ya contiene pagos posteriores a la fecha de operación, se devuelve
+`409 FECHA_PAGO_INVALIDA`. Ningún rechazo confirma aplicaciones, saldos ni asientos parciales.
+
+Para probar un pago y su reintento sobre el crédito guardado en la evidencia de creación:
+
+```bash
+uv run python -m utilidades.demostrar_pago
+```
+
+El comando sí registra el primer pago y repite exactamente la misma solicitud; las
+siguientes ejecuciones recuperan esa misma respuesta. Consultar [la demostración](pagos.md#demostración-local).
+
 ## Errores
 
 Los errores HTTP, los de negocio y los inesperados comparten el siguiente formato.
@@ -191,7 +250,6 @@ SQL. El servidor HTTP puede emitir sus propios mensajes de arranque aparte.
 Las siguientes rutas conservan exactamente los nombres del enunciado. Se implementarán
 en los próximos pasos; todavía no están disponibles:
 
-- `POST /api/v1/loans/{loan_id}/payments`
 - `GET /api/v1/loans/{loan_id}/statement`
 
 ## Organización
@@ -199,11 +257,14 @@ en los próximos pasos; todavía no están disponibles:
 - `aplicacion/__init__.py`: función `crear_aplicacion`, configuración y registro de módulos.
 - `aplicacion/extensiones.py`: instancia compartida de SQLAlchemy, inicializada por aplicación.
 - `aplicacion/rutas/diagnostico.py`: Blueprint con las rutas de diagnóstico.
-- `aplicacion/rutas/creditos.py`: Blueprint de simulación y creación de créditos.
+- `aplicacion/rutas/creditos.py`: Blueprint de simulación, creación y pagos.
 - `aplicacion/validaciones/simulacion.py`: validación y conversión de entradas.
 - `aplicacion/servicios/simulacion.py`: cálculos financieros y plan de amortización.
 - `aplicacion/servicios/creditos.py`: elegibilidad y creación transaccional.
 - `aplicacion/servicios/contabilidad.py`: construcción de asientos contables.
+- `aplicacion/servicios/pagos.py`: registro transaccional de pagos.
+- `aplicacion/servicios/causacion.py`: reconocimiento diario de intereses.
+- `aplicacion/servicios/idempotencia.py`: normalización y control de reintentos.
 - `aplicacion/json_decimal.py`: lectura de decimales JSON sin pasar por `float`.
 - `aplicacion/errores.py`: formato y manejo central de errores.
 - `aplicacion/registros.py`: registros JSON y seguimiento de solicitudes.
@@ -211,8 +272,8 @@ en los próximos pasos; todavía no están disponibles:
 
 La fábrica permite crear instancias con configuraciones distintas, útil para las pruebas.
 Los Blueprints agrupan rutas; SQLAlchemy administra conexiones y sesiones. El simulador utiliza un servicio sin persistencia. Las doce tablas ya cuentan con
-[modelos ORM](modelos_sqlalchemy.md). La creación ya utiliza una transacción completa;
-los pagos y los extractos vendrán después.
+[modelos ORM](modelos_sqlalchemy.md). La creación y los pagos utilizan transacciones completas;
+el extracto vendrá después.
 
 Se sigue el patrón de [Application Factory de Flask](https://flask.palletsprojects.com/en/stable/patterns/appfactories/),
 el [manejo de errores de Flask](https://flask.palletsprojects.com/en/stable/errorhandling/)

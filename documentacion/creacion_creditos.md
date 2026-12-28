@@ -1,7 +1,7 @@
 # Creación de créditos
 
 Este paso implementa EP-2, `POST /api/v1/loans`, de la Parte 2 del PDF.
-Quedan implementados dos de los cuatro endpoints del examen: simulación y creación.
+La simulación y la creación se complementan ahora con [el registro de pagos](pagos.md).
 
 ## Archivos nuevos y modificados
 
@@ -121,7 +121,7 @@ entre PUC y CUIF se explican en [fuentes_contables.md](fuentes_contables.md).
 y marca el asiento como confirmado. No confirma la transacción por su cuenta.
 Los intereses del plan no se reconocen de una vez al desembolsar: los cargos creados en
 este paso son solo de capital, con vencimiento según la cuota. La causación de intereses
-se implementará antes del recaudo y los extractos.
+se realiza al registrar pagos nuevos, como se explica en [pagos.md](pagos.md).
 
 ## Preparación y ejecución local
 
@@ -129,7 +129,7 @@ se implementará antes del recaudo y los extractos.
 uv run python -m utilidades.preparar_demostracion
 ```
 
-Prepara 15 cuentas, la certificación de diciembre de 2026 y un cliente ficticio con UUID
+Prepara 20 cuentas, la certificación de diciembre de 2026 y un cliente ficticio con UUID
 `11111111-1111-4111-8111-111111111111`, scoring 750 e ingresos mensuales de 20 millones.
 No crea un crédito ni borra información. Repetirlo no duplica las filas conocidas; si una
 cuenta o certificación ya existe con valores incompatibles, falla en vez de sobrescribirla.
@@ -145,7 +145,7 @@ curl --silent --show-error \
 
 La respuesta `201` contiene `credito`, `plan_pagos`, `totales` y `asiento_desembolso`.
 Cada POST crea un crédito nuevo; esta ruta todavía no ofrece idempotencia. La idempotencia
-exigida por el examen corresponde a los pagos y se implementará en el siguiente endpoint.
+exigida por el examen corresponde a los pagos y ya se encuentra implementada en ese endpoint.
 Guardar el UUID devuelto para consultar y pagar ese crédito después.
 
 El actor de auditoría se identifica como `api` en la demo. La autenticación y la asociación

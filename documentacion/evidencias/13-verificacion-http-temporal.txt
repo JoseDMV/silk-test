@@ -1,0 +1,5 @@
+Comprobación HTTP real sobre PostgreSQL temporal.
+Primera solicitud: HTTP 201. Reintento: HTTP 200.
+Las respuestas y el identificador del pago coinciden.
+Un pago de 100.00 sobre 1000.00 deja 900.00 COP.
+Base temporal eliminada; no se modificó el crédito de demostración.
